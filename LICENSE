@@ -1,0 +1,3 @@
+Code in scripts/ and verify.sh is licensed under the Apache License, Version 2.0.
+Documentation, prose, and derived JSON data files (README.md, proof.md, log.md,
+data/*.json, trace/events.jsonl) are licensed under CC BY 4.0.

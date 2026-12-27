@@ -1,0 +1,137 @@
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:10:53Z", "step": "evt_001", "action": "run_command", "summary": "Read PC-156 problem card"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:10:53Z", "step": "evt_002", "action": "run_command", "summary": "Search PC-156 issues and PRs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:10:53Z", "step": "evt_003", "action": "run_command", "summary": "Check Slurm queue and tools"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:04Z", "step": "evt_004", "action": "run_command", "summary": "Check repo conventions and Python envs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:04Z", "step": "evt_005", "action": "run_command", "summary": "Fetch PC-156 arXiv abstract metadata"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:04Z", "step": "evt_006", "action": "run_command", "summary": "Check live problem index and duplicates"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_007", "action": "run_command", "summary": "Inspect WORKFLOW.md and PC-150 template"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_008", "action": "run_command", "summary": "Check available Python modules and sbatch template"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_009", "action": "run_command", "summary": "Download primary arXiv sources to scratch"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_010", "action": "search_web", "summary": "\\\"NuFIT 6.0\\\" OR \\\"NuFIT 6.1\\\" 2025 2026 delta_CP neutrino oscillation arXiv"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_011", "action": "search_web", "summary": "\\\"T2K\\\" \\\"NOvA\\\" joint neutrino oscillation Nature 2025 2026 arXiv 2510.19888 delta_CP"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:17Z", "step": "evt_012", "action": "search_web", "summary": "JUNO first results 2025 2026 delta m21 theta12 DUNE Hyper-Kamiokande delta_CP sensitivity arXiv"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_013", "action": "run_command", "summary": "Check round8 env and PC-150 issue format"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_014", "action": "run_command", "summary": "Extract card arXiv tarballs in scratch"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_015", "action": "search_web", "summary": "JUNO collaboration \\\"first measurement\\\" reactor neutrino oscillation parameters 2025 arXiv 2511"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_016", "action": "search_web", "summary": "DUNE \\\"Long-Baseline Neutrino Facility\\\" delta_CP sensitivity arXiv 2002.03005 2409 2501 2601"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_017", "action": "search_web", "summary": "\\\"eigenvector\\\" \\\"eigenvalue\\\" Denton Minakata Parke 1908.03795 1604.08167 Naumov Harrison Scott Toshev"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:11:38Z", "step": "evt_018", "action": "search_web", "summary": "\\\"nu-fit.org\\\" NuFIT 6.1 OR NuFIT 6.0 parameter table sin2 theta12 sin2 theta13 sin2 theta23 dm21 dm31 delta_CP"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:05Z", "step": "evt_019", "action": "run_command", "summary": "Download NuFIT, JUNO, DMP, HK, degeneracy primary sources"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:05Z", "step": "evt_020", "action": "run_command", "summary": "Download PDG neutrino review and additional refs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:05Z", "step": "evt_021", "action": "search_web", "summary": "\\\"Non-Standard Interactions\\\" \\\"delta_CP\\\" mimicry degeneracy T2K NOvA DUNE Coloma Denton Gehrlein Liao Marfatia arXiv"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:05Z", "step": "evt_022", "action": "search_web", "summary": "\\\"non-unitarity\\\" \\\"neutrino\\\" \\\"CP phase\\\" mimicry Escrihuela Forero Miranda Tortola Valle arXiv"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:29Z", "step": "evt_023", "action": "run_command", "summary": "Extract downloaded arXiv TeX tarballs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:29Z", "step": "evt_024", "action": "run_command", "summary": "Verify additional arXiv paper metadata"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:29Z", "step": "evt_025", "action": "run_command", "summary": "Download NSI, non-unitarity, and JUNO PDFs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:44Z", "step": "evt_026", "action": "run_command", "summary": "Inspect T2K+NOvA 2510.19888 TeX tables and numbers"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:44Z", "step": "evt_027", "action": "run_command", "summary": "Inspect NuFIT 6.0 2410.05380 parameter tables"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:44Z", "step": "evt_028", "action": "run_command", "summary": "Inspect JUNO 2511.14593 and extracted dirs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:44Z", "step": "evt_029", "action": "run_command", "summary": "Inspect hep-ph/0004114 and Hyper-K 2505.15019"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:44Z", "step": "evt_030", "action": "search_web", "summary": "\\\"Harrison\\\" \\\"Scott\\\" \\\"CP violation\\\" \\\"matter\\\" \\\"Phys. Lett. B 476\\\" \\\"349\\\" hep-ph/9912435 Naumov 1992 Toshev 1991 Jarlskog 1985"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:57Z", "step": "evt_031", "action": "run_command", "summary": "Read NuFIT 6.0 IC24+SK table and inspect tarballs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:57Z", "step": "evt_032", "action": "run_command", "summary": "Extract T2K+NOvA 2510.19888 J_CP and Bayes factors"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:57Z", "step": "evt_033", "action": "run_command", "summary": "List hep-ph/0004114 equations"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:12:57Z", "step": "evt_034", "action": "run_command", "summary": "Read NSI/non-unitarity/JUNO-lessons abstracts and Snowmass TOC"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:11Z", "step": "evt_035", "action": "run_command", "summary": "Extract and inspect DGP, MTV, and JUNO-2026 TeX"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:11Z", "step": "evt_036", "action": "run_command", "summary": "Extract T2K+NOvA J_CP, NuFIT tension, and HK results"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:11Z", "step": "evt_037", "action": "run_command", "summary": "Submit Slurm debug job to extract PDF text"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:28Z", "step": "evt_038", "action": "run_command", "summary": "Read 2510 reactor prior catch, 2601 tables, and DGP formulas"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:28Z", "step": "evt_039", "action": "run_command", "summary": "Read hep-ph/0004114 and Harrison-Scott 9912435 equations"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:28Z", "step": "evt_040", "action": "run_command", "summary": "Read 1908.03795, 1604.08167, and Snowmass 2211.08641"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:44Z", "step": "evt_041", "action": "run_command", "summary": "Check Slurm PDF extraction job output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:13:44Z", "step": "evt_042", "action": "run_command", "summary": "Read JUNO 2026 params, HK specs, and BMW/MN01 metadata"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:25Z", "step": "evt_043", "action": "run_command", "summary": "Check Slurm QOS limits and current jobs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:25Z", "step": "evt_044", "action": "run_command", "summary": "Read HK event tables and JUNO 2026 NuFIT-6.1 context"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:25Z", "step": "evt_045", "action": "run_command", "summary": "Create PC-156 repo and work directories"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:36Z", "step": "evt_046", "action": "run_command", "summary": "Resubmit PDF text extraction to shared queue"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:36Z", "step": "evt_047", "action": "write_file", "summary": "write_file: common_nu.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:36Z", "step": "evt_048", "action": "write_file", "summary": "write_file: propagator.cpp"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:14:36Z", "step": "evt_049", "action": "write_file", "summary": "write_file: prove_theorem_1.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:16:40Z", "step": "evt_050", "action": "edit_file", "summary": "edit_file: prove_theorem_1.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:16:40Z", "step": "evt_051", "action": "write_file", "summary": "write_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:16:40Z", "step": "evt_052", "action": "write_file", "summary": "write_file: prove_theorem_3.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:16:40Z", "step": "evt_053", "action": "write_file", "summary": "write_file: prove_theorem_4.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:16:40Z", "step": "evt_054", "action": "write_file", "summary": "write_file: prove_theorem_5.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_055", "action": "write_file", "summary": "write_file: audit_literature.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_056", "action": "write_file", "summary": "write_file: check_all.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_057", "action": "write_file", "summary": "write_file: verify.sh"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_058", "action": "write_file", "summary": "write_file: .gitignore"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_059", "action": "write_file", "summary": "write_file: LICENSE"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:18:39Z", "step": "evt_060", "action": "run_command", "summary": "Submit Slurm run1 for T1-T5, audit, and 22 tests"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:22Z", "step": "evt_061", "action": "run_command", "summary": "Inspect PC-150 trace/manifest schema and round8 tools"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:22Z", "step": "evt_062", "action": "run_command", "summary": "Init git repo with noreply identity and check remote name"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:22Z", "step": "evt_063", "action": "run_command", "summary": "Inspect PC-150 manifest builder, log, and README style"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:29Z", "step": "evt_064", "action": "write_file", "summary": "write_file: verify.sh"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:29Z", "step": "evt_065", "action": "run_command", "summary": "Check status of PDF and run1 Slurm jobs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:35Z", "step": "evt_066", "action": "run_command", "summary": "Verify PDF-printed equation numbers in card and HS papers"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:35Z", "step": "evt_067", "action": "run_command", "summary": "Verify PDF-printed tables in NuFIT 6.0, JUNO, and PDG 2026"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:35Z", "step": "evt_068", "action": "run_command", "summary": "Check run1 Slurm output and queue state"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:44Z", "step": "evt_069", "action": "run_command", "summary": "Verify exact PDF equation numbers and PDG 2026 tables"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:44Z", "step": "evt_070", "action": "run_command", "summary": "Check Slurm PDF and run1 logs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:53Z", "step": "evt_071", "action": "edit_file", "summary": "edit_file: prove_theorem_1.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:53Z", "step": "evt_072", "action": "edit_file", "summary": "edit_file: audit_literature.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:19:53Z", "step": "evt_073", "action": "run_command", "summary": "Check extracted PDFs, read PDG 2026 Table 14.7, cancel dup job"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:20:03Z", "step": "evt_074", "action": "run_command", "summary": "Read rest of PDG 2026 Table 14.7 and 2510.19888 Bayes factors"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:20:03Z", "step": "evt_075", "action": "run_command", "summary": "Check card URLs HTTP status and run1 status"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:20:11Z", "step": "evt_076", "action": "write_file", "summary": "write_file: build_manifest.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:20:11Z", "step": "evt_077", "action": "run_command", "summary": "Check run1 job output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:21:49Z", "step": "evt_078", "action": "run_command", "summary": "Check run1 job output and debug slots"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:24:38Z", "step": "evt_079", "action": "run_command", "summary": "Check Slurm job <JOBID> output and queue"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:24:43Z", "step": "evt_080", "action": "run_command", "summary": "Inspect Slurm priority and start estimate for <JOBID>"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:26:20Z", "step": "evt_081", "action": "run_command", "summary": "Check Slurm job <JOBID> status and log"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:26:22Z", "step": "evt_082", "action": "run_command", "summary": "Check Slurm partition load and sibling pc jobs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:26:25Z", "step": "evt_083", "action": "run_command", "summary": "Move pc156-run1 to debug_preempt QOS"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:01Z", "step": "evt_084", "action": "run_command", "summary": "Check run1 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:03Z", "step": "evt_085", "action": "run_command", "summary": "Inspect T1 benchmarks, DMP error, and Toshev scan"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:03Z", "step": "evt_086", "action": "edit_file", "summary": "edit_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:09Z", "step": "evt_087", "action": "edit_file", "summary": "edit_file: prove_theorem_1.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:09Z", "step": "evt_088", "action": "edit_file", "summary": "edit_file: check_all.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:28:09Z", "step": "evt_089", "action": "run_command", "summary": "Submit pc156-run2 on debug_preempt"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:29:52Z", "step": "evt_090", "action": "run_command", "summary": "Check run2 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:30:58Z", "step": "evt_091", "action": "run_command", "summary": "Read run2 job <JOBID> result"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:00Z", "step": "evt_092", "action": "edit_file", "summary": "edit_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:00Z", "step": "evt_093", "action": "run_command", "summary": "Patch repr(float(...)) and submit pc156-run3"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:05Z", "step": "evt_094", "action": "edit_file", "summary": "edit_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:05Z", "step": "evt_095", "action": "run_command", "summary": "Check current debug_preempt and preempt slots"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:10Z", "step": "evt_096", "action": "run_command", "summary": "AST-check scripts and submit pc156-run3 on preempt"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:15Z", "step": "evt_097", "action": "run_command", "summary": "Check debug and debug_preempt slots"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:31:18Z", "step": "evt_098", "action": "run_command", "summary": "Submit pc156-run3 to debug_preempt"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:32:54Z", "step": "evt_099", "action": "run_command", "summary": "Check run3 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:35:02Z", "step": "evt_100", "action": "run_command", "summary": "Check run3 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:35:05Z", "step": "evt_101", "action": "run_command", "summary": "Check debug_preempt queue depth and elapsed times"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:36:42Z", "step": "evt_102", "action": "run_command", "summary": "Check completed run3 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:37:54Z", "step": "evt_103", "action": "run_command", "summary": "Read completed run3 job <JOBID> log"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:37:54Z", "step": "evt_104", "action": "run_command", "summary": "Check Harrison-Scott Eqs. (12)-(13) meaning"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:37:59Z", "step": "evt_105", "action": "run_command", "summary": "Inspect T2 and T3 results in full"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:37:59Z", "step": "evt_106", "action": "run_command", "summary": "Inspect T4 and T5 results in full"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:12Z", "step": "evt_107", "action": "run_command", "summary": "Verify HS Eqs. (11)-(13) threefold maximality and 2410 eq:Nnu"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:27Z", "step": "evt_108", "action": "run_command", "summary": "Verify HS Eqs. (11)-(13) at delta=pi/2"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:36Z", "step": "evt_109", "action": "edit_file", "summary": "edit_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:36Z", "step": "evt_110", "action": "edit_file", "summary": "edit_file: prove_theorem_2.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:36Z", "step": "evt_111", "action": "edit_file", "summary": "edit_file: prove_theorem_5.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:36Z", "step": "evt_112", "action": "edit_file", "summary": "edit_file: audit_literature.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:38:36Z", "step": "evt_113", "action": "edit_file", "summary": "edit_file: check_all.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:39:06Z", "step": "evt_114", "action": "run_command", "summary": "Submit pc156-run4 full recompute and 22 tamper tests"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:41:52Z", "step": "evt_115", "action": "run_command", "summary": "Check run4 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:02Z", "step": "evt_116", "action": "run_command", "summary": "Check completed run4 output and updated T5/audit"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:06Z", "step": "evt_117", "action": "edit_file", "summary": "edit_file: check_all.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:06Z", "step": "evt_118", "action": "run_command", "summary": "Read remaining T1/T3/T5 details for proof.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:17Z", "step": "evt_119", "action": "edit_file", "summary": "edit_file: prove_theorem_1.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:17Z", "step": "evt_120", "action": "write_file", "summary": "write_file: README.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:17Z", "step": "evt_121", "action": "write_file", "summary": "write_file: proof.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:43:17Z", "step": "evt_122", "action": "write_file", "summary": "write_file: log.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:44:13Z", "step": "evt_123", "action": "edit_file", "summary": "edit_file: proof.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:44:13Z", "step": "evt_124", "action": "run_command", "summary": "Backup private transcript and export redacted pc-trace/1"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:44:29Z", "step": "evt_125", "action": "run_command", "summary": "Clean trace timestamps and run leak/pyc hygiene scan"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:44:29Z", "step": "evt_126", "action": "run_command", "summary": "Submit pc156-run5 manifest, double-run, and opt-refuse gate"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:44:44Z", "step": "evt_127", "action": "run_command", "summary": "Verify Markdown math balance and exact 18 issue headers"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:46:29Z", "step": "evt_128", "action": "run_command", "summary": "Check run5 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:46:34Z", "step": "evt_129", "action": "run_command", "summary": "Check debug_preempt queue position for <JOBID>"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:49:41Z", "step": "evt_130", "action": "run_command", "summary": "Check run5 job <JOBID> result"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:49:45Z", "step": "evt_131", "action": "run_command", "summary": "Check debug_preempt running jobs"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:25Z", "step": "evt_132", "action": "run_command", "summary": "Check completed run5 job <JOBID> output"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:29Z", "step": "evt_133", "action": "run_command", "summary": "Inspect run1.txt failure reason and manifest.json"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:31Z", "step": "evt_134", "action": "run_command", "summary": "Verify T06 exact NO-vs-IO NHS shift and fixed V_CC_coeff"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:38Z", "step": "evt_135", "action": "edit_file", "summary": "edit_file: check_all.py"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:38Z", "step": "evt_136", "action": "edit_file", "summary": "edit_file: log.md"}
+{"schema": "pc-trace/1", "ts": "2026-12-27T23:52:44Z", "step": "evt_137", "action": "run_command", "summary": "Finalize trace backup, manifest, hygiene, and git commit"}

@@ -1,0 +1,236 @@
+{
+  "fisher_cramer_rao": {
+    "combinations": {
+      "DUNE": {
+        "non_unitarity_loose": {
+          "VIF_delta": 1.225102941567095,
+          "inflation_ratio": 1.1106233892472184,
+          "sigma_CR_delta_deg": 10.949006944987504
+        },
+        "non_unitarity_with_ND_0p01": {
+          "inflation_ratio": 1.0653340883311375,
+          "sigma_CR_delta_deg": 10.502525378810603
+        },
+        "nsi_emu": {
+          "VIF_delta": 1.1054114879088153,
+          "corr_delta_Im": -0.25535311994278687,
+          "corr_delta_Re": 0.20124866601315772,
+          "inflation_ratio": 1.0410662800324841,
+          "sigma_CR_delta_deg": 10.263282801917207,
+          "sigma_Im_eps": 0.012913182041319388,
+          "sigma_Re_eps": 0.017051424539681757
+        },
+        "nsi_etau": {
+          "VIF_delta": 1.1081890811045607,
+          "inflation_ratio": 1.0423734151769262,
+          "sigma_CR_delta_deg": 10.276169106953727,
+          "sigma_Im_eps": 0.018618752149026762,
+          "sigma_Re_eps": 0.01594441994779882
+        },
+        "sigma_CR_delta_SM_deg": 9.858433606741123
+      },
+      "DUNE+HK": {
+        "non_unitarity_loose": {
+          "VIF_delta": 1.1689625193771105,
+          "inflation_ratio": 1.0911151834329464,
+          "sigma_CR_delta_deg": 8.5859606455584
+        },
+        "non_unitarity_with_ND_0p01": {
+          "inflation_ratio": 1.0585320402227403,
+          "sigma_CR_delta_deg": 8.329564630216344
+        },
+        "nsi_emu": {
+          "VIF_delta": 1.0701324017289948,
+          "corr_delta_Im": -0.21945969824601747,
+          "corr_delta_Re": 0.17260972725957793,
+          "inflation_ratio": 1.029908553442568,
+          "sigma_CR_delta_deg": 8.104327061566634,
+          "sigma_Im_eps": 0.012242959438535587,
+          "sigma_Re_eps": 0.016186509088255356
+        },
+        "nsi_etau": {
+          "VIF_delta": 1.0747861607231972,
+          "inflation_ratio": 1.0321455414224534,
+          "sigma_CR_delta_deg": 8.121929869273382,
+          "sigma_Im_eps": 0.017716145890357415,
+          "sigma_Re_eps": 0.015352811132048502
+        },
+        "sigma_CR_delta_SM_deg": 7.868977332479805
+      },
+      "NOvA": {
+        "non_unitarity_loose": {
+          "VIF_delta": 1.1618370728472784,
+          "inflation_ratio": 1.0888419632399975,
+          "sigma_CR_delta_deg": 73.22981983197396
+        },
+        "non_unitarity_with_ND_0p01": {
+          "inflation_ratio": 1.0333853134546767,
+          "sigma_CR_delta_deg": 69.50009540054258
+        },
+        "nsi_emu": {
+          "VIF_delta": 1.1287120293872202,
+          "corr_delta_Im": -0.11757509155875194,
+          "corr_delta_Re": -0.23027989004535337,
+          "inflation_ratio": 1.0589958640049284,
+          "sigma_CR_delta_deg": 71.22252718211345,
+          "sigma_Im_eps": 0.05449418835302076,
+          "sigma_Re_eps": 0.07719869497192718
+        },
+        "nsi_etau": {
+          "VIF_delta": 1.1257185447132376,
+          "inflation_ratio": 1.0575906373107915,
+          "sigma_CR_delta_deg": 71.1280189788031,
+          "sigma_Im_eps": 0.11699183791315164,
+          "sigma_Re_eps": 0.0776414987051489
+        },
+        "sigma_CR_delta_SM_deg": 67.25477369926914
+      },
+      "T2K": {
+        "non_unitarity_loose": {
+          "VIF_delta": 1.0232706818291628,
+          "inflation_ratio": 1.024332722270071,
+          "sigma_CR_delta_deg": 57.73243707625701
+        },
+        "non_unitarity_with_ND_0p01": {
+          "inflation_ratio": 1.0156335913275785,
+          "sigma_CR_delta_deg": 57.242145182971996
+        },
+        "nsi_emu": {
+          "VIF_delta": 1.0276984295185136,
+          "corr_delta_Im": -0.13137169491845196,
+          "corr_delta_Re": 0.1259336838471807,
+          "inflation_ratio": 1.0128956872690202,
+          "sigma_CR_delta_deg": 57.087834117490026,
+          "sigma_Im_eps": 0.19243126315597292,
+          "sigma_Re_eps": 0.2121567528246754
+        },
+        "nsi_etau": {
+          "VIF_delta": 1.0129992678232087,
+          "inflation_ratio": 1.0056258795467088,
+          "sigma_CR_delta_deg": 56.67810033884562,
+          "sigma_Im_eps": 0.2850252326734404,
+          "sigma_Re_eps": 0.19828286802310696
+        },
+        "sigma_CR_delta_SM_deg": 56.36102002903264
+      },
+      "T2K+NOvA": {
+        "non_unitarity_loose": {
+          "VIF_delta": 1.0434904037561727,
+          "inflation_ratio": 1.0339803172395856,
+          "sigma_CR_delta_deg": 44.639349232973345
+        },
+        "non_unitarity_with_ND_0p01": {
+          "inflation_ratio": 1.0178002917641578,
+          "sigma_CR_delta_deg": 43.94081968095609
+        },
+        "nsi_emu": {
+          "VIF_delta": 1.0432976120035864,
+          "corr_delta_Im": -0.10810859477570703,
+          "corr_delta_Re": -0.10250669163075724,
+          "inflation_ratio": 1.0201600688503751,
+          "sigma_CR_delta_deg": 44.04269677833145,
+          "sigma_Im_eps": 0.05230831586327424,
+          "sigma_Re_eps": 0.07110019421594385
+        },
+        "nsi_etau": {
+          "VIF_delta": 1.0340148259890032,
+          "inflation_ratio": 1.0156114690448848,
+          "sigma_CR_delta_deg": 43.846323083539666,
+          "sigma_Im_eps": 0.10807311138498069,
+          "sigma_Re_eps": 0.06994922632737284
+        },
+        "sigma_CR_delta_SM_deg": 43.17233944273416
+      }
+    },
+    "max_fd_step_h_vs_h2_rel_diff": 1.4833714619704022e-09
+  },
+  "non_unitarity_mimicry": {
+    "baseline_dune_2p5GeV": [
+      {
+        "a11_a22": 1.0,
+        "abs_alpha21": 0.0,
+        "fake_delta_deg": 0.0,
+        "mimicry_rms_dP": 1.962615573354719e-17,
+        "phi21_over_pi": 0.0,
+        "zero_distance_P_mue_0": 0.0
+      },
+      {
+        "a11_a22": 0.9974968671630001,
+        "abs_alpha21": 0.005,
+        "fake_delta_deg": -179.95575826987624,
+        "mimicry_rms_dP": 0.00021808157173724014,
+        "phi21_over_pi": 0.875,
+        "zero_distance_P_mue_0": 2.4874999999999998e-05
+      },
+      {
+        "a11_a22": 0.99498743710662,
+        "abs_alpha21": 0.01,
+        "fake_delta_deg": 179.6367315896787,
+        "mimicry_rms_dP": 2.951754943518821e-05,
+        "phi21_over_pi": 0.625,
+        "zero_distance_P_mue_0": 9.900000000000001e-05
+      },
+      {
+        "a11_a22": 0.9899494936611666,
+        "abs_alpha21": 0.02,
+        "fake_delta_deg": -179.74643359892073,
+        "mimicry_rms_dP": 0.0016745044322858417,
+        "phi21_over_pi": 1.25,
+        "zero_distance_P_mue_0": 0.00039200000000000004
+      },
+      {
+        "a11_a22": 0.9848857801796105,
+        "abs_alpha21": 0.03,
+        "fake_delta_deg": -177.81541693210602,
+        "mimicry_rms_dP": 0.0032909727952121475,
+        "phi21_over_pi": 1.25,
+        "zero_distance_P_mue_0": 0.0008730000000000002
+      },
+      {
+        "a11_a22": 0.9746794344808963,
+        "abs_alpha21": 0.05,
+        "fake_delta_deg": -173.56164023629387,
+        "mimicry_rms_dP": 0.006863518851373638,
+        "phi21_over_pi": 1.25,
+        "zero_distance_P_mue_0": 0.002375
+      }
+    ],
+    "note": "Exact non-unitary P_mue(L=0) = alpha11^2 |alpha21|^2 enables near-detector bounds to break the MTV mimicry.",
+    "true_delta_deg": 0.0,
+    "zero_distance_exact_theorem_err": 2.168404344971009e-19
+  },
+  "nsi_dgp_reconciliation": {
+    "dgp_2008_01110_analytic_est": {
+      "eps_emu_abs_est": 0.4093460388844906,
+      "eps_etau_abs_est": 0.3702674237449328,
+      "sin_delta_true_est": -1.6620445228491552
+    },
+    "exact_3fl_reconciliation": {
+      "emu": {
+        "cpp_vs_py_nova_abs_err": 2.0816681711721685e-17,
+        "delta_true_pi": -0.5044406258293327,
+        "delta_true_rad": -1.5847469642776693,
+        "eps_abs": 0.18238869664201068,
+        "phi_over_pi": 1.4882011735438043,
+        "phi_rad": 4.675321873868924,
+        "rms_prob_residual": 0.0031511286698934706
+      },
+      "etau": {
+        "cpp_vs_py_nova_abs_err": 0.0,
+        "delta_true_pi": -0.5012357467274497,
+        "delta_true_rad": -1.5746785396355503,
+        "eps_abs": 0.31117696288249724,
+        "phi_over_pi": 1.5256789131092008,
+        "phi_rad": 4.793061665160725,
+        "rms_prob_residual": 0.004303323597708755
+      }
+    },
+    "targets": {
+      "nova_nu": 0.04899688870762965,
+      "nova_nubar": 0.03933948254327598,
+      "t2k_nu": 0.06471011343190952,
+      "t2k_nubar": 0.03171361629706361
+    }
+  },
+  "theorem": "T4: NSI & non-unitarity delta_CP-mimicry and Fisher/Cramer-Rao bounds"
+}

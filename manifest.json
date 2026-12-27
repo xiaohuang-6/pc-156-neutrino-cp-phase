@@ -1,0 +1,28 @@
+{
+  "schema": "pc-manifest/1",
+  "problem": "PC-156",
+  "files": {
+    ".gitignore": "a9c37d34d401291fee6a995eceb1374d01d1eb58ab7d1497b7131acdebbc76dc",
+    "LICENSE": "c10f5784570bf63bdf35e915f49ab77b226a58badf34e7ebf1f4c98581a8444f",
+    "README.md": "066bb80e256aa44d5a8b0209961b5a7c3a97443a8179a9c45eff72b28388ca1e",
+    "data/literature_audit.json": "8524a12418dbd847478060e1d22462bc4f8af07a2c3b17988430d002064bccfe",
+    "data/results_t1.json": "a0982e10dff20c67c60deddb9cca5c2e87ce9b177e6d17310cd337b9df530c40",
+    "data/results_t2.json": "ccdb9ec057eb9bb3e3a050358b4a93765e3cace8f2d1370ee4d0827564032991",
+    "data/results_t3.json": "5467913656fbfd8f5a7973d8b6e1eaf002a6e6dfc2327ee89defa9be5cf25f16",
+    "data/results_t4.json": "d3c1bac136ea71517c57c9ff33e711fe2704fcce3521f7c0fbc568522516c055",
+    "data/results_t5.json": "b960a49ef995519f37eb2e40e2ca81c7e8e25e06342dcbddd45314f41eb27a2c",
+    "log.md": "b78fcf472734ea50cb85a8796e1498b0c3760ac4962d67bd12261f93d0f3bcdb",
+    "proof.md": "ab8a0468c127af20a77a39dc410a2bc20c187e954b1443ae851a56f3c042589d",
+    "scripts/audit_literature.py": "25f09bdcdde5437ac1a5affa1c64f1ed344e27c3c449fc3cfd10ec93f3e753ee",
+    "scripts/check_all.py": "033e50a7c5ef37287e69bc67db966b4dc5d9c76272ae4c5896bf970ea0fdd07c",
+    "scripts/common_nu.py": "c341499ec06db870bd21a970feeed3ef40258ac21c38860d8d8f61173a5695ae",
+    "scripts/propagator.cpp": "c8ddbd1be4646af9f53f17c80e26b06795da629edf0ed886f1e18f34d46230ab",
+    "scripts/prove_theorem_1.py": "9524763f677c9094e07fdcf9c02486463fdbac1c971265d3570ccf43ada1e6ba",
+    "scripts/prove_theorem_2.py": "e4f56786c7e375f6f65dd02c5eb4fd792382493d526178a58c55ee20de06170c",
+    "scripts/prove_theorem_3.py": "e6863963383969758290908abf23d8bdfb6f9987acc9263e827191e8ca4e8004",
+    "scripts/prove_theorem_4.py": "ca0d5bad6ecb652c6e482c08aca8c389f9e0e75720b8c04d79e557973bb6018d",
+    "scripts/prove_theorem_5.py": "c238cf6f1b3079d24d981151a4786bdcd8b89e53b76eed20f2136286638f2cac",
+    "trace/events.jsonl": "3bf0692c4a648185a15fd4103dc49d67c2487c605cfb1a77b3ec3aed78fbe8fe",
+    "verify.sh": "2886037bd9ed5527d6efc94c77a4134d3f11dade2c6be3d3b298f1358dbab9c9"
+  }
+}

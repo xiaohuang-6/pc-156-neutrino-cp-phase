@@ -1,0 +1,316 @@
+{
+  "checked_by_calculation": [
+    {
+      "abs_err": 0.0,
+      "claim": "Jarlskog quartet is strictly invariant under all 5 independent flavor/mass rephasings",
+      "expected": 0.0,
+      "id": "C01",
+      "location": "quartet definition",
+      "measured": 0.0,
+      "passed": true,
+      "source": "Jarlskog (1985), Z. Phys. C 29, 491",
+      "tol": 0.0
+    },
+    {
+      "abs_err": 0.0,
+      "claim": "Majorana phases alpha_21, alpha_31 drop identically out of all oscillation probabilities",
+      "expected": 0.0,
+      "id": "C02",
+      "location": "PMNS parametrization",
+      "measured": 0.0,
+      "passed": true,
+      "source": "PDG 2026 Neutrino Mixing review",
+      "tol": 0.0
+    },
+    {
+      "abs_err": 3.469446951953614e-17,
+      "claim": "Exact P(mu->e)-P(mubar->ebar) = -16 J sin(D21) sin(D31) sin(D32) matches 3x3 unitary evolution",
+      "expected": 0.0,
+      "id": "C03",
+      "location": "vacuum CP asymmetry",
+      "measured": 3.469446951953614e-17,
+      "passed": true,
+      "source": "PDG 2026 Neutrino Mixing review",
+      "tol": 1e-14
+    },
+    {
+      "abs_err": 0.0,
+      "claim": "C++17 exact 3-flavor NHS relative residual across 12 benchmarks",
+      "expected": 0.0,
+      "id": "C04",
+      "location": "NHS invariance Eq. (7)",
+      "measured": 0.0,
+      "passed": true,
+      "source": "Naumov (1992); Harrison & Scott (hep-ph/9912435)",
+      "tol": 1e-15
+    },
+    {
+      "abs_err": 4.551914400963142e-15,
+      "claim": "Max error reconstructing |U^m_{e i}|^2 from eigenvalues and 2x2 principal minors",
+      "expected": 0.0,
+      "id": "C05",
+      "location": "Theorem 1 (eigenvector-eigenvalue identity)",
+      "measured": 4.551914400963142e-15,
+      "passed": true,
+      "source": "Denton, Parke, Tao & Zhang (arXiv:1908.03795)",
+      "tol": 1e-14
+    },
+    {
+      "abs_err": 2.7755575615628914e-17,
+      "claim": "Im(H01 H12 H20) == +(l1-l0)(l2-l0)(l2-l1) J_CP exact numeric sign check",
+      "expected": 0.0,
+      "id": "C04b",
+      "location": "NHS eigenvalue sign",
+      "measured": 2.7755575615628914e-17,
+      "passed": true,
+      "source": "Naumov (1992); Harrison & Scott (hep-ph/9912435)",
+      "tol": 1e-14
+    },
+    {
+      "abs_err": 1.9327051068557046e-12,
+      "claim": "Max relative error of sin(2 th23_m) sin(delta_m) = sin(2 th23) sin(delta) on DUNE 0.2-20 GeV scan",
+      "expected": 0.0,
+      "id": "C06",
+      "location": "Toshev identity",
+      "measured": 1.9327051068557046e-12,
+      "note": "2.8e-15 at 0.6 GeV, 1.6e-15 at 2.5 GeV, 1.9e-12 at 20 GeV (float64 eigh conditioning as c13_m -> 0).",
+      "passed": true,
+      "source": "Toshev (1991), Mod. Phys. Lett. A 6, 1369",
+      "tol": 1e-11
+    },
+    {
+      "abs_err": 5.551115123125783e-17,
+      "claim": "Max absolute difference in P_{beta,alpha} across all 12 benchmarks (0.004-10 GeV)",
+      "expected": 0.0,
+      "id": "C07",
+      "location": "Theorem 1 benchmarks",
+      "measured": 5.551115123125783e-17,
+      "passed": true,
+      "source": "C++17 Cayley-Hamilton vs 80-dps mpmath.expm",
+      "tol": 1e-13
+    },
+    {
+      "abs_err": 2.0816681711721685e-17,
+      "claim": "T-odd asymmetry P(mu->e)-P(e->mu) vanishes strictly at delta_CP=0 in symmetric matter",
+      "expected": 0.0,
+      "id": "C08",
+      "location": "Theorem 1 multilayer",
+      "measured": 2.0816681711721685e-17,
+      "passed": true,
+      "source": "Symmetric 3-layer Earth profile T-odd check",
+      "tol": 1e-14
+    },
+    {
+      "abs_err": 0.0,
+      "claim": "Corrected sin^2(Delta_12 L / 2) matches exact 8 J sin(D12) sin(D13) sin(D23) identity",
+      "expected": 0.0,
+      "id": "C09",
+      "location": "Eq. (3) vacuum probability (probvac)",
+      "measured": 0.0,
+      "note": "DISCREPANCY CAUGHT: raw LaTeX prints sin^2(Delta_12 L) instead of sin^2(Delta_12 L/2); error at (x=1.2,y=0.3) is 0.2423.",
+      "passed": true,
+      "source": "Minakata & Nunokawa (hep-ph/0004114v2)",
+      "tol": 0.0
+    },
+    {
+      "abs_err": 0.006613464116030199,
+      "claim": "Exact dm2*L/(2E) prefactor compared to printed 0.26 (rounded ~2.6% high)",
+      "expected": 0.26,
+      "id": "C10",
+      "location": "Eq. (5) deltaL numerical prefactor",
+      "measured": 0.2533865358839698,
+      "note": "Exact value is 0.25339 vs printed 0.26 (+2.61%).",
+      "passed": true,
+      "source": "Minakata & Nunokawa (hep-ph/0004114v2)",
+      "tol": 0.01
+    },
+    {
+      "abs_err": 0.07435182833900456,
+      "claim": "Exact prefactor at rho=2.7, Ye=0.5 compared to printed 48.6 MeV",
+      "expected": 48.6,
+      "id": "C11",
+      "location": "Eq. (15) solar resonance energy E_r",
+      "measured": 48.525648171661,
+      "note": "Exact formula scales as (Y_e/0.5)^{-1}, whereas printed Eq. (15) in hep-ph/0004114v2 writes (Y_e/0.5) in the numerator.",
+      "passed": true,
+      "source": "Minakata & Nunokawa (hep-ph/0004114v2)",
+      "tol": 1.5
+    },
+    {
+      "abs_err": 0.0,
+      "claim": "|J_CP| <= 1/(6 sqrt(3)) with unique interior maximizer and negative-definite Hessian",
+      "expected": 1.0,
+      "id": "C12",
+      "location": "Theorem 2 SymPy+Arb",
+      "measured": 1.0,
+      "passed": true,
+      "source": "Theoretical Jarlskog upper bound",
+      "tol": 0.0
+    },
+    {
+      "abs_err": 3.0531133177191805e-15,
+      "claim": "Max ||U^m_{a,i}|^2 - 1/3| and ||J_m| - 1/(6 sqrt(3))| at HS point (delta = pi/2)",
+      "expected": 0.0,
+      "id": "C13",
+      "location": "Eqs. (11)-(13) threefold maximal mixing",
+      "measured": 3.0531133177191805e-15,
+      "passed": true,
+      "source": "Harrison & Scott (hep-ph/9912435)",
+      "tol": 1e-13
+    },
+    {
+      "abs_err": 0.03638882337761862,
+      "claim": "True PDG sigma(s13^2)=0.0007 reproduces Tab. hpds sigma(sin^2 2th13)=0.0027 (ratio ~1.0)",
+      "expected": 1.0,
+      "id": "C14",
+      "location": "Methods reactor prior vs Tab. hpds",
+      "measured": 0.9636111766223814,
+      "note": "DISCREPANCY CAUGHT: Methods text writes (2.18+/-0.007)e-2 (10x too narrow, ratio=9.64).",
+      "passed": true,
+      "source": "T2K+NOvA joint (arXiv:2510.19888v2, Nature 646, 818)",
+      "tol": 0.05
+    },
+    {
+      "abs_err": 0.0,
+      "claim": "Leading-order sin(A)/A vanishes identically at A = pi",
+      "expected": 0.0,
+      "id": "C15",
+      "location": "Theorem 3 magic baseline",
+      "measured": 0.0,
+      "passed": true,
+      "source": "Barger-Marfatia-Whisnant (hep-ph/0112119)",
+      "tol": 0.0
+    },
+    {
+      "abs_err": 2.0816681711721685e-17,
+      "claim": "C++17 --nsi vs Python propagator agreement at NOvA NSI reconciliation point",
+      "expected": 0.0,
+      "id": "C16",
+      "location": "Theorem 4 eps_{e mu} mimicry",
+      "measured": 2.0816681711721685e-17,
+      "passed": true,
+      "source": "Denton, Gehrlein & Pestes (arXiv:2008.01110, PRL 126, 051801)",
+      "tol": 1e-13
+    },
+    {
+      "abs_err": 2.168404344971009e-19,
+      "claim": "Exact non-unitary P_mue(L=0) = alpha11^2 |alpha21|^2",
+      "expected": 0.0,
+      "id": "C17",
+      "location": "Theorem 4 zero-distance",
+      "measured": 2.168404344971009e-19,
+      "passed": true,
+      "source": "Miranda, Tortola & Valle (arXiv:1604.05690, PRL 117, 061804)",
+      "tol": 1e-15
+    },
+    {
+      "abs_err": 1.4833714619704022e-09,
+      "claim": "Max relative change in SM Fisher matrix under halving central-diff step",
+      "expected": 0.0,
+      "id": "C18",
+      "location": "h=1e-5 vs h=5e-6",
+      "measured": 1.4833714619704022e-09,
+      "passed": true,
+      "source": "Theorem 4 Fisher matrix finite-difference convergence",
+      "tol": 1e-06
+    },
+    {
+      "abs_err": 0.010088569461761898,
+      "claim": "Max |p_calc - p_pub| across all 19 NO rows (chi2 rounded to 2 sig figs)",
+      "expected": 0.0,
+      "id": "C19",
+      "location": "Table tab:PG24 (19 rows, NO)",
+      "measured": 0.010088569461761898,
+      "passed": true,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, JHEP 12 (2024) 216)",
+      "tol": 0.03
+    },
+    {
+      "abs_err": 0.045289061433280486,
+      "claim": "Max |p_calc - p_pub| across all 19 IO rows (chi2 rounded to 2 sig figs)",
+      "expected": 0.0,
+      "id": "C20",
+      "location": "Table tab:PG24 (19 rows, IO)",
+      "measured": 0.045289061433280486,
+      "note": "DISCREPANCIES CAUGHT (2 flagged rows): (i) 'Reac vs IC19' IO prints chi2/n=0.88/2, p=0.64, #sigma=0.84 (exact 0.462 sig, diff 0.378 sig); (ii) 'NOvA vs T2K vs React vs IC24' IO prints 8.2/7, p=0.27 (exact p=0.315, diff 0.045).",
+      "passed": true,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, JHEP 12 (2024) 216)",
+      "tol": 0.05
+    }
+  ],
+  "checked_by_calculation_count": 21,
+  "checked_by_calculation_passed": 21,
+  "discrepancies_caught": [
+    {
+      "items": [
+        "probvac prints sin^2(Delta_12 L) instead of sin^2(Delta_12 L / 2) in the last CP-odd term (exact check C09).",
+        "deltaL prefactor printed as 0.26 vs exact 0.25339 (+2.61%).",
+        "resenergy Eq. (15) prints (Y_e/0.5) in numerator instead of (Y_e/0.5)^{-1}; constant 48.6 vs exact 48.55 MeV."
+      ],
+      "source": "hep-ph/0004114v2 (Minakata & Nunokawa 2000)"
+    },
+    {
+      "items": [
+        "Reactor Gaussian prior width printed as (2.18 +/- 0.007)e-2 instead of (2.18 +/- 0.07)e-2 (10x too small; Tab. hpds sigma(sin^2 2th13)=0.0027 proves 0.07e-2 was actually used)."
+      ],
+      "source": "arXiv:2510.19888v2 (T2K+NOvA joint, Nature 646, 818, 2025)"
+    },
+    {
+      "items": [
+        "Table tab:PG24 row 'Reac vs IC19' IO prints chi2/n = 0.88/2, p = 0.64, #sigma = 0.84; exact two-sided normal quantile of p=0.644 is 0.462 sigma (0.378 sigma discrepancy).",
+        "Table tab:PG24 row 'NOvA vs T2K vs React vs IC24' IO prints chi2/n = 8.2/7, p = 0.27, #sigma = 1.1; exact chi2.sf(8.2, 7) = 0.3153 (1.004 sigma, p diff = 0.0453)."
+      ],
+      "source": "arXiv:2410.05380 (NuFIT 6.0, JHEP 12 (2024) 216)"
+    },
+    {
+      "items": [
+        "Internal TeX mismatch: eq:dmq3l-BF reports dm2_32 = -2.510 (+0.024/-0.023) w/o SK-ATM and -2.484 +/- 0.020 with SK-ATM, whereas the subsequent shift display starts from -2.500 (+0.024/-0.023) and -2.483 +/- 0.020."
+      ],
+      "source": "arXiv:2601.09791v9 (Esteban et al., JHEP 04 (2026) 089)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "M01",
+      "scope": "Executive summary & experimental roadmap for DUNE, Hyper-K, JUNO, and CP violation goals (prose review; no raw dataset re-fit).",
+      "source": "Snowmass Neutrino Frontier Report (arXiv:2211.08641v2)"
+    },
+    {
+      "id": "M02",
+      "scope": "Full Bayesian MCMC posterior predictive p-values (Total: 0.75 both, 0.73 NO, 0.76 IO), HPD credible intervals (NO delta in [-1.38pi, 0.30pi], IO [-0.92pi, -0.04pi] at 3sigma), and mass-ordering Bayes factors (1.3 with reactor, 2.5 without); proprietary likelihoods not released.",
+      "source": "T2K+NOvA joint (arXiv:2510.19888v2, Nature 646, 818-824, 2025)"
+    },
+    {
+      "id": "M03",
+      "scope": "First 59.1 live-day reactor antineutrino spectrum fit: sin^2 th12 = 0.3092+/-0.0087, dm2_21 = (7.50+/-0.12)e-5 eV^2 (NO), factor 1.6 improvement over prior global combination.",
+      "source": "JUNO Collaboration (arXiv:2511.14593, 2025)"
+    },
+    {
+      "id": "M04",
+      "scope": "JUNO + NuFIT 6.1 global fit (sin^2 th12 = 0.3096 +0.0057/-0.0073, dm2_21 = (7.530 +0.096/-0.097)e-5 eV^2, Delta chi^2(IO-NO) = 4.62 w/o SK-ATM, 9.41 with SK-ATM); noted internal TeX discrepancy dm2_32 = -2.510 vs -2.500 (w/o SK-ATM) and -2.484 vs -2.483 (with SK-ATM) in v9.",
+      "source": "Esteban et al. (arXiv:2601.09791, JHEP 04 (2026) 089)"
+    },
+    {
+      "id": "M05",
+      "scope": "10-yr (27e21 POT, 1:3 FHC:RHC) expected event counts Table 2 and full-MC CPV discovery milestones (5sigma at -pi/2 in <3 yr improved / <6 yr conservative sys; 75%/55% at 6 yr and ~80%/60% at 10 yr for 3sigma/5sigma with known MO).",
+      "source": "Hyper-Kamiokande Collaboration (arXiv:2505.15019, 2025)"
+    },
+    {
+      "id": "M06",
+      "scope": "1300 km LArTPC broadband physics benchmarks used for exposure-scale calibration (full GLoBES/detector MC not redistributed).",
+      "source": "DUNE TDR Vol. II (arXiv:2002.03005, 2020)"
+    },
+    {
+      "id": "M07",
+      "scope": "Biprobability plot concept and perturbative DMP framework context (numerical verification performed independently in T1/T3).",
+      "source": "Minakata & Nunokawa (hep-ph/0108085) & Denton, Minakata & Parke (arXiv:1604.08167)"
+    },
+    {
+      "id": "M08",
+      "scope": "Lower-triangular non-unitary parametrization N = T U and experimental bounds discussion (exact propagator & zero-distance theorem checked numerically in T4).",
+      "source": "Escrihuela et al. (arXiv:1503.08879, PRD 92, 053009, 2015)"
+    }
+  ],
+  "manual_reading_only_count": 8,
+  "problem": "PC-156 (PC-000156)"
+}

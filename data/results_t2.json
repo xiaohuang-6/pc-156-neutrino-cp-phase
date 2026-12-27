@@ -1,0 +1,343 @@
+{
+  "empirical_jcp_max": {
+    "juno59d_plus_nufit60_no": {
+      "J_max_arb_1sigma_box": [
+        0.031175462149620727,
+        0.035902670030553564
+      ],
+      "J_max_arb_3sigma_box": [
+        0.02571905121895818,
+        0.04084185090197118
+      ],
+      "J_max_central": 0.033569268381881005,
+      "J_max_central_arb": "[0.0335692683818810080 +/- 3.13e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.033050544771868653,
+        0.03354920005815548,
+        0.034034655630199466
+      ],
+      "J_max_sigma_linear": 0.0004917116056574336,
+      "rel_sigma_J_max_pct": 1.4647671199257792,
+      "source": "JUNO 59.1d (arXiv:2511.14593) s12^2 + NuFIT 6.0 IC24+SK NO (s13^2, s23^2)",
+      "theta12_contrib_sigma_abs": 0.00026088414440832044,
+      "variance_fraction_pct": {
+        "theta12": 28.149744176950257,
+        "theta13": 70.3292166217127,
+        "theta23": 1.5210392013370382
+      }
+    },
+    "juno_impact_summary": {
+      "juno59d_th12_sigma_contribution": 0.00026088414440832044,
+      "juno_nufit61_th12_sigma_contribution": 0.00019443542892009393,
+      "nufit60_th12_sigma_contribution": 0.00034738945612899344,
+      "reduction_factor_juno59d": 1.3315851636628402,
+      "reduction_factor_juno_nufit61": 1.7866571851560973
+    },
+    "juno_nufit61_plus_nufit60_s13_s23_no": {
+      "J_max_arb_1sigma_box": [
+        0.03130630078060412,
+        0.035800006483375085
+      ],
+      "J_max_arb_3sigma_box": [
+        0.0261454126710286,
+        0.0404792621236974
+      ],
+      "J_max_central": 0.03358124834449224,
+      "J_max_central_arb": "[0.0335812483444922418 +/- 3.91e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.03307887823876341,
+        0.03354585938309869,
+        0.03399907886237103
+      ],
+      "J_max_sigma_linear": 0.0004600531667501344,
+      "rel_sigma_J_max_pct": 1.3699704133410784,
+      "source": "JUNO+NuFIT 6.1 (arXiv:2601.09791) s12^2 + NuFIT 6.0 IC24+SK NO (s13^2, s23^2)",
+      "theta12_contrib_sigma_abs": 0.00019443542892009393,
+      "variance_fraction_pct": {
+        "theta12": 17.862192111127285,
+        "theta13": 80.39898560800914,
+        "theta23": 1.7388222808635667
+      }
+    },
+    "nufit60_ic19_io": {
+      "J_max_arb_1sigma_box": [
+        0.030878667211240586,
+        0.035854720562369526
+      ],
+      "J_max_arb_3sigma_box": [
+        0.025110669736038045,
+        0.0410730282419688
+      ],
+      "J_max_central": 0.03339898558494342,
+      "J_max_central_arb": "[0.0333989855849434186 +/- 1.55e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.032847646990430766,
+        0.033392478923157845,
+        0.033935081290824294
+      ],
+      "J_max_sigma_linear": 0.0005446042857815338,
+      "rel_sigma_J_max_pct": 1.630601277983265,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, Table 1, IC19 w/o SK-ATM, IO)",
+      "theta12_contrib_sigma_abs": 0.0003459995503882736,
+      "variance_fraction_pct": {
+        "theta12": 40.363513171929064,
+        "theta13": 55.28803656435576,
+        "theta23": 4.348450263715179
+      }
+    },
+    "nufit60_ic19_no": {
+      "J_max_arb_1sigma_box": [
+        0.030649945091428335,
+        0.03562281140577524
+      ],
+      "J_max_arb_3sigma_box": [
+        0.024883606120018706,
+        0.04083996428922419
+      ],
+      "J_max_central": 0.03316865151784974,
+      "J_max_central_arb": "[0.0331686515178497438 +/- 3.48e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.032606982281714075,
+        0.03315690139946946,
+        0.03369574069707886
+      ],
+      "J_max_sigma_linear": 0.0005434578734686309,
+      "rel_sigma_J_max_pct": 1.638468398922303,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, Table 1, IC19 w/o SK-ATM, NO)",
+      "theta12_contrib_sigma_abs": 0.0003460280893808607,
+      "variance_fraction_pct": {
+        "theta12": 40.54067163875251,
+        "theta13": 55.29450770385382,
+        "theta23": 4.1648206573936655
+      }
+    },
+    "nufit60_ic24_sk_io": {
+      "J_max_arb_1sigma_box": [
+        0.031025232958530775,
+        0.035991086712205085
+      ],
+      "J_max_arb_3sigma_box": [
+        0.025271901008104534,
+        0.04119722066972368
+      ],
+      "J_max_central": 0.033540301745170455,
+      "J_max_central_arb": "[0.0335403017451704573 +/- 2.75e-22]",
+      "J_max_mc_q16_q50_q84": [
+        0.032995657943816585,
+        0.03353478404980777,
+        0.034072400455995536
+      ],
+      "J_max_sigma_linear": 0.0005389697934888454,
+      "rel_sigma_J_max_pct": 1.6069318564388078,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, Table 1, IC24 with SK-ATM, IO)",
+      "theta12_contrib_sigma_abs": 0.0003474635268248272,
+      "variance_fraction_pct": {
+        "theta12": 41.56134515467457,
+        "theta13": 55.55819239458919,
+        "theta23": 2.880462450736229
+      }
+    },
+    "nufit60_ic24_sk_no": {
+      "J_max_arb_1sigma_box": [
+        0.03085615029877931,
+        0.03613673766986881
+      ],
+      "J_max_arb_3sigma_box": [
+        0.02467603417149526,
+        0.041687347346812155
+      ],
+      "J_max_central": 0.03353315177604581,
+      "J_max_central_arb": "[0.0335331517760458048 +/- 3.89e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.032974835623097706,
+        0.03351835765468677,
+        0.03405695951304799
+      ],
+      "J_max_sigma_linear": 0.0005422412722722509,
+      "rel_sigma_J_max_pct": 1.6170304416765187,
+      "source": "NuFIT 6.0 (arXiv:2410.05380, Table 1, IC24 with SK-ATM, NO)",
+      "theta12_contrib_sigma_abs": 0.00034738945612899344,
+      "variance_fraction_pct": {
+        "theta12": 41.0438530913742,
+        "theta13": 57.70807048105324,
+        "theta23": 1.2480764275725436
+      }
+    },
+    "t2k_nova_2025_io": {
+      "J_max_arb_1sigma_box": [
+        0.028562937013187295,
+        0.037484350113511866
+      ],
+      "J_max_arb_3sigma_box": [
+        0.01640798804276938,
+        0.046958487052902
+      ],
+      "J_max_central": 0.033157078405995986,
+      "J_max_central_arb": "[0.0331570784059959863 +/- 1.18e-21]",
+      "J_max_mc_q16_q50_q84": [
+        0.03249708291541995,
+        0.0331478809364979,
+        0.03380178061894912
+      ],
+      "J_max_sigma_linear": 0.0006743320505002472,
+      "rel_sigma_J_max_pct": 2.03374990475127,
+      "source": "T2K+NOvA joint (arXiv:2510.19888v2, Nature 646, 818, 2025, IO)",
+      "theta12_contrib_sigma_abs": 0.00039102570479407345,
+      "variance_fraction_pct": {
+        "theta12": 33.625055608626354,
+        "theta13": 52.10741245014029,
+        "theta23": 14.267531941233361
+      }
+    },
+    "t2k_nova_2025_no": {
+      "J_max_arb_1sigma_box": [
+        0.028512519490983768,
+        0.03741791650602544
+      ],
+      "J_max_arb_3sigma_box": [
+        0.016382313936941312,
+        0.04687672803224249
+      ],
+      "J_max_central": 0.03309822658612734,
+      "J_max_central_arb": "[0.0330982265861273458 +/- 3.22e-20]",
+      "J_max_mc_q16_q50_q84": [
+        0.03240050892455302,
+        0.03307590368017624,
+        0.03374543337116402
+      ],
+      "J_max_sigma_linear": 0.0006850665223949978,
+      "rel_sigma_J_max_pct": 2.069798273367715,
+      "source": "T2K+NOvA joint (arXiv:2510.19888v2, Nature 646, 818, 2025, NO)",
+      "theta12_contrib_sigma_abs": 0.0003903316576871248,
+      "variance_fraction_pct": {
+        "theta12": 32.46400240107762,
+        "theta13": 54.64782404193253,
+        "theta23": 12.888173556989845
+      }
+    }
+  },
+  "flint_dps": 80,
+  "matter_resonance_and_enhancement": {
+    "analytic_2fl_atm_res_A_ev2": 0.0023796268655599997,
+    "analytic_2fl_atm_res_E_core11p5_gev": 2.902680638270103,
+    "analytic_2fl_atm_res_E_crust2p7_gev": 11.547293605799696,
+    "analytic_2fl_atm_res_E_mantle4p5_gev": 6.998359761090726,
+    "analytic_2fl_solar_res_A_ev2": 2.941310016873754e-05,
+    "analytic_2fl_solar_res_E_crust2p7_mev": 142.72897504259802,
+    "exact_atm_enhancement_peak": {
+      "A_ev2": 0.002069107541043774,
+      "E_gev_core_11p5": 2.523907628044466,
+      "E_gev_crust_2p7": 10.040478456602079,
+      "E_gev_mantle_4p5": 6.085138458546715,
+      "R_Jm_over_Jvac": 0.11744561472982046,
+      "R_Jm_over_Jvac_arb": "[0.117445614729820454 +/- 1.01e-19]",
+      "gap01_ev2": 0.0018539179938766674,
+      "gap12_ev2": 0.0007955110306135854,
+      "poly_vs_matrix_ev_err": 4.336808689942018e-19
+    },
+    "exact_min_gap_01": {
+      "A_ev2": 2.9421419292368524e-05,
+      "E_gev_core_11p5": 0.03588839299403653,
+      "E_gev_crust_2p7": 0.1427693441292394,
+      "E_gev_mantle_4p5": 0.08652687522984208,
+      "R_Jm_over_Jvac": 1.095106771502123,
+      "R_Jm_over_Jvac_arb": "[1.09510677150212293 +/- 3.96e-18]",
+      "gap01_ev2": 6.91575416491418e-05,
+      "gap12_ev2": 0.0024272494721741555,
+      "poly_vs_matrix_ev_err": 2.571592027864056e-18
+    },
+    "exact_min_gap_12": {
+      "A_ev2": 0.002379092619701595,
+      "E_gev_core_11p5": 2.9020289625255944,
+      "E_gev_crust_2p7": 11.544701143143485,
+      "E_gev_mantle_4p5": 6.996788571602113,
+      "R_Jm_over_Jvac": 0.11071672569236418,
+      "R_Jm_over_Jvac_arb": "[0.110716725692364177 +/- 1.92e-19]",
+      "gap01_ev2": 0.0020402148175376403,
+      "gap12_ev2": 0.0007326652636648783,
+      "poly_vs_matrix_ev_err": 4.336808689942018e-19
+    },
+    "exact_solar_enhancement_peak": {
+      "A_ev2": 3.132013088803539e-05,
+      "E_gev_core_11p5": 0.038204450803841154,
+      "E_gev_crust_2p7": 0.1519829652163177,
+      "E_gev_mantle_4p5": 0.09211088800988954,
+      "R_Jm_over_Jvac": 1.0955003554274996,
+      "R_Jm_over_Jvac_arb": "[1.09550035542749951 +/- 4.04e-18]",
+      "gap01_ev2": 6.918243188080278e-05,
+      "gap12_ev2": 0.0024263522878401355,
+      "poly_vs_matrix_ev_err": 1.3552527156068805e-18
+    },
+    "global_grid_all_positive": true,
+    "global_grid_max_A_ev2": 3.072112998861759e-05,
+    "global_grid_max_R": 1.0954612041641876,
+    "global_max_J_m_at_solar_peak": 0.03673557968926247,
+    "harrison_scott_9912435_two_resonance_check": {
+      "A_over_dm13": 0.2746976731678877,
+      "J_m_abs_at_pi2": 0.09622504486493766,
+      "J_m_minus_ceiling_err": 2.7755575615628914e-17,
+      "R_enhancement": 2.6447766879419503,
+      "dm12_over_dm13": 0.8229974905773124,
+      "threefold_max_unitary_err": 3.0531133177191805e-15
+    }
+  },
+  "t2k_nova_2025_reactor_prior_audit": {
+    "printed_prior_s13_2": "(2.18 +/- 0.007) x 10^-2",
+    "ratio_tab_err_to_true_err": 0.9636111766223814,
+    "ratio_tab_err_to_typo_err": 9.642182071259704,
+    "sin2_2th13_from_printed_typo": {
+      "mid": 0.08529904,
+      "rad": 0.0002800196034513647
+    },
+    "sin2_2th13_from_true_prior": {
+      "mid": 0.08529904,
+      "rad": 0.002801960028591566
+    },
+    "tab_hpds_IO_sin2_2th13": {
+      "err": 0.0026,
+      "val": 0.0859
+    },
+    "tab_hpds_NO_sin2_2th13": {
+      "err": 0.0027,
+      "val": 0.0855
+    },
+    "true_pdg_prior_s13_2": "(2.18 +/- 0.07) x 10^-2"
+  },
+  "theorem": "T2: Certified Jarlskog J_CP^max, JUNO precision propagation, & matter-resonance bounds",
+  "theoretical_global_bound": {
+    "all_hessian_evals_negative": true,
+    "amgm_x_gap_factored": "(2*x - 1)**2/4",
+    "amgm_z_gap_factored": "-(3*z - 4)*(3*z - 1)**2/27",
+    "g_max_exact": "1/108",
+    "hessian_at_max": [
+      [
+        "-2/27",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-2/27",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1/8"
+      ]
+    ],
+    "hessian_eigenvalues": [
+      "-2/27",
+      "-1/8"
+    ],
+    "j_max_arb_80dps": "[0.0962250448649376274181914634170 +/- 7.12e-33]",
+    "j_max_arb_lower": 0.09622504486493763,
+    "j_max_arb_upper": 0.09622504486493763,
+    "j_max_exact": "sqrt(3)/18",
+    "unique_interior_maximizer": {
+      "x": "1/2",
+      "y": "1/2",
+      "z": "1/3"
+    }
+  }
+}

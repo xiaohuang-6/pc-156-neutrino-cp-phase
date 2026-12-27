@@ -1,0 +1,26 @@
+# Research & Verification Log — PC-156
+
+## Chronology
+
+- **2026-12-27 23:10–23:15 UTC — Preflight, novelty check, and primary-source acquisition:**
+  - Read `PC-156` (`PC-000156`) card from `queue_100.json` and the live problems index (`has_checker: false`).
+  - Searched `OpenRSI-Foundation/physics-commons` (`--state all`) for `PC-156`, `PC-000156`, `"CP-violating phase neutrino"`, `"neutrino CP phase"`, `"Jarlskog neutrino"`, and `"T2K NOvA"`: zero prior submissions or challenges for `PC-156`.
+  - Downloaded and inspected all 3 card sources (`arXiv:2211.08641v2`, `hep-ph/0004114v2`, `arXiv:2510.19888v2` / *Nature* 646, 818–824, 2025) plus NuFIT 6.0 (`arXiv:2410.05380`), JUNO first 59.1d results (`arXiv:2511.14593`), JUNO+NuFIT 6.1 (`arXiv:2601.09791v9`, *JHEP* 04 (2026) 089), Hyper-K beam sensitivity (`arXiv:2505.15019`), PDG 2026 Neutrino Mixing review (`Int. J. Mod. Phys. A` 41, 2630011, 2026; citing Capozzi et al. `arXiv:2503.07752`), Denton–Parke–Tao–Zhang (`arXiv:1908.03795`), Denton–Minakata–Parke (`arXiv:1604.08167`), Harrison & Scott (`hep-ph/9912435`), Minakata & Nunokawa (`hep-ph/0108085`), Barger–Marfatia–Whisnant (`hep-ph/0112119`), Denton–Gehrlein–Pestes (`arXiv:2008.01110`), Escrihuela et al. (`arXiv:1503.08879`), and Miranda–Tórtola–Valle (`arXiv:1604.05690`).
+  - Extracted PDF text via Ghostscript `txtwrite` in scratch space to verify **PDF-printed** equation numbers (`hep-ph/0004114v2` Eqs. 3, 5, 8, 15; `hep-ph/9912435` Eqs. 7, 9, 11–13; `arXiv:2510.19888v2` Methods reactor prior & `tab:hpds`; `arXiv:2410.05380` `tab:PG24`; `rpp2026` Table 14.7).
+- **2026-12-27 23:16–23:20 UTC — Implementation & initial verification:**
+  - Built zero-dependency ISO C++17 propagator (`scripts/propagator.cpp`), shared physics module (`scripts/common_nu.py`), theorem scripts `prove_theorem_1.py`–`prove_theorem_5.py`, `audit_literature.py`, `check_all.py`, and `verify.sh`.
+  - Fixed PDF-printed equation numbers in `prove_theorem_1.py` and `audit_literature.py` before execution (`resenergy` is Eq. (15), not Eq. (17); NHS invariance is Eq. (7), HS maximal mixing is Eqs. (11)–(13)).
+- **2026-12-27 23:27–23:43 UTC — Iterative compute runs and caught bugs:**
+  - Run 1: T1 passed C++17 vs 80-dps `mpmath` (`5.55e-17`), unitarity (`2.57e-17`), NHS (`0.0`), DPTZ (`4.55e-15`), symmetric Earth T-odd (`2.08e-17`). T2 failed with `KeyError: x` on degenerate boundary solution dict from `sp.solve`. Also inspecting T1 JSON caught two real bugs: (a) `nhs_eigenvalue_sign_residual = 0.117` (sign flip in expected RHS), (b) `dmp_pmue_0th` branch jump on `T2K_IO_0.6` (`1.29e-2`).
+  - Run 2: Fixed NHS sign (`2.78e-17`), IO `sgn(dm31)` branch in `dmp_pmue_0th` (max LBL error dropped 85$\times$ to `1.51e-4`), and `sp.solve` key guard. T2 hit `ValueError: invalid string for arb()` from `np.float64` `repr()`.
+  - Run 3: Fixed `repr(float(...))` for Arb; T1–T5 all ran cleanly (~114s total). Caught (c) wrong Harrison–Scott condition tested (`equal_splitting_gap_diff` instead of threefold maximal mixing `|U^m_{a,i}|^2 = 1/3` and `|J_m| = 1/(6 sqrt(3))` at $\delta=\pm\pi/2$), (d) `tab:app24` Poisson normalization mismatch (fixed by using NuFIT 6.0's exact `eq:Nnu`/`eq:Nan` formula), and (e) `C06` Toshev tolerance (`1.93e-12` at 20 GeV from float64 `eigh` conditioning; relaxed to `1e-11` while 0.6–2.5 GeV stays `~2e-15`), plus flagged `NOvA vs T2K vs React vs IC24` IO (`8.2/7`, `p=0.315` vs `0.27`).
+  - Run 4: Audit passed `21/21` (`8` `manual_reading_only`); Harrison–Scott threefold maximality matched to `3.05e-15` and `|J_m|` saturated `1/(6 sqrt(3))` to `2.78e-17`; `tab:app24` reproduced T2K/NOvA NO tension (`chi2_PG = 6.99/2, p = 0.030`), IO consistency (`1.26/2, p = 0.53`), and `dG2(IO-NO) = -2.87`. Tamper test `T06` caught a hardcoded `1e-10 eV^6` threshold (and initially assumed a `>50%` sign flip, whereas flipping `dm31 -> -dm31` flips *both* `dm31` and `dm32`, shifting `|NHS|` by `2*dm21/|dm32| = 6.14%`; fixed to `> 0.05 * |lhs|`). Also caught `constants["V_CC_coeff_eV_per_gcm3"]` factor-of-2 typo (`2e-9 * A / 2` instead of `0.5e-9 * A`; fixed and recomputed T1 + audit).
+- **2026-12-27 — Final gate, double-run, and remote clean-clone replay:**
+  - Re-verified full `--recompute`, SHA-256 `manifest.json`, `22/22` tamper tests, `python3 -O` refusal, `PYC_COUNT=0`, `LEAK_HITS=0`, double-run byte-identical data digests, and fresh remote `clean-clone` replay.
+
+## Caught Primary-Source Discrepancies
+
+1. **`hep-ph/0004114v2.pdf`:** Eq. (3) prints $\sin^2(\Delta_{12}L)$ instead of $\sin^2(\Delta_{12}L/2)$; Eq. (5) prints `0.26` vs exact `0.25339`; Eq. (15) places $(Y_e/0.5)$ in numerator instead of denominator (`48.6` vs `48.53 MeV`).
+2. **`arXiv:2510.19888v2.pdf`:** Methods prints reactor prior as `(2.18 +/- 0.007) x 10^{-2}` (10$\times$ too narrow; `tab:hpds` confirms `0.07 x 10^{-2}`).
+3. **`arXiv:2410.05380.pdf`:** `tab:PG24` row `Reac vs IC19` (IO) prints `#sigma = 0.84` for `p = 0.64` (exact `0.462`); row `NOvA vs T2K vs React vs IC24` (IO) prints `p = 0.27` for `8.2/7` (exact `0.3153`).
+4. **`arXiv:2601.09791v9`:** Internal TeX mismatch `-2.510` vs `-2.500` (w/o SK-ATM) and `-2.484` vs `-2.483` (with SK-ATM) for $\Delta m^2_{32}$.
