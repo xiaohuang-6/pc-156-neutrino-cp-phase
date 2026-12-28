@@ -149,53 +149,229 @@
       {
         "a11_a22": 1.0,
         "abs_alpha21": 0.0,
+        "abs_sin_fake_delta": 0.0,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.0,
+          "fake_delta_deg": 0.0,
+          "mimicry_rms_dP": 1.962615573354719e-17,
+          "phi21_over_pi": 0.0,
+          "sin_fake_delta": 0.0,
+          "zero_distance_P_mue_0": 0.0
+        },
         "fake_delta_deg": 0.0,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.0,
+          "fake_delta_deg": 0.0,
+          "mimicry_rms_dP": 1.962615573354719e-17,
+          "phi21_over_pi": 0.0,
+          "sin_fake_delta": 0.0,
+          "zero_distance_P_mue_0": 0.0
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.0,
+          "fake_delta_deg": 0.0,
+          "mimicry_rms_dP": 1.962615573354719e-17,
+          "phi21_over_pi": 0.0,
+          "sin_fake_delta": 0.0,
+          "zero_distance_P_mue_0": 0.0
+        },
         "mimicry_rms_dP": 1.962615573354719e-17,
+        "passes_loose_mimicry_2e3": true,
+        "passes_strict_mimicry_1e3": true,
         "phi21_over_pi": 0.0,
+        "sin_fake_delta": 0.0,
         "zero_distance_P_mue_0": 0.0
       },
       {
         "a11_a22": 0.9974968671630001,
         "abs_alpha21": 0.005,
-        "fake_delta_deg": -179.95575826987624,
-        "mimicry_rms_dP": 0.00021808157173724014,
-        "phi21_over_pi": 0.875,
+        "abs_sin_fake_delta": 0.11090093822767638,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.01748157805825273,
+          "fake_delta_deg": 1.0016716657917257,
+          "mimicry_rms_dP": 9.797989574548828e-06,
+          "phi21_over_pi": 1.3749999999999998,
+          "sin_fake_delta": 0.01748157805825273,
+          "zero_distance_P_mue_0": 2.4874999999999998e-05
+        },
+        "fake_delta_deg": 6.367253303527828,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.10211311500725717,
+          "fake_delta_deg": 5.8608660706658755,
+          "mimicry_rms_dP": 0.001962996853646128,
+          "phi21_over_pi": 1.765625,
+          "sin_fake_delta": 0.10211311500725717,
+          "zero_distance_P_mue_0": 2.4874999999999998e-05
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.061563274520968866,
+          "fake_delta_deg": 3.5295477211613595,
+          "mimicry_rms_dP": 0.0009783470565000538,
+          "phi21_over_pi": 1.5468750000000002,
+          "sin_fake_delta": 0.061563274520968866,
+          "zero_distance_P_mue_0": 2.4874999999999998e-05
+        },
+        "mimicry_rms_dP": 0.002235352962950894,
+        "passes_loose_mimicry_2e3": false,
+        "passes_strict_mimicry_1e3": false,
+        "phi21_over_pi": 1.90625,
+        "sin_fake_delta": 0.11090093822767638,
         "zero_distance_P_mue_0": 2.4874999999999998e-05
       },
       {
         "a11_a22": 0.99498743710662,
         "abs_alpha21": 0.01,
-        "fake_delta_deg": 179.6367315896787,
-        "mimicry_rms_dP": 2.951754943518821e-05,
-        "phi21_over_pi": 0.625,
+        "abs_sin_fake_delta": 0.21743426234355417,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.03383982002666374,
+          "fake_delta_deg": 178.06075089634035,
+          "mimicry_rms_dP": 2.7324705477886614e-05,
+          "phi21_over_pi": 1.265625,
+          "sin_fake_delta": 0.03383982002666374,
+          "zero_distance_P_mue_0": 9.900000000000001e-05
+        },
+        "fake_delta_deg": 12.558379428450293,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.12058925454357972,
+          "fake_delta_deg": 6.92611134192158,
+          "mimicry_rms_dP": 0.0019044874770622554,
+          "phi21_over_pi": 1.5468750000000002,
+          "sin_fake_delta": 0.12058925454357972,
+          "zero_distance_P_mue_0": 9.900000000000001e-05
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.0740247812439227,
+          "fake_delta_deg": 4.245190620422358,
+          "mimicry_rms_dP": 0.0008374852157836927,
+          "phi21_over_pi": 1.4531249999999998,
+          "sin_fake_delta": 0.0740247812439227,
+          "zero_distance_P_mue_0": 9.900000000000001e-05
+        },
+        "mimicry_rms_dP": 0.004409180866895803,
+        "passes_loose_mimicry_2e3": false,
+        "passes_strict_mimicry_1e3": false,
+        "phi21_over_pi": 1.90625,
+        "sin_fake_delta": 0.21743426234355417,
         "zero_distance_P_mue_0": 9.900000000000001e-05
       },
       {
         "a11_a22": 0.9899494936611666,
         "abs_alpha21": 0.02,
-        "fake_delta_deg": -179.74643359892073,
-        "mimicry_rms_dP": 0.0016745044322858417,
-        "phi21_over_pi": 1.25,
+        "abs_sin_fake_delta": 0.4172148457105213,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.07729164760201228,
+          "fake_delta_deg": 4.432906389236454,
+          "mimicry_rms_dP": 6.665641016010172e-05,
+          "phi21_over_pi": 1.390625,
+          "sin_fake_delta": 0.07729164760201228,
+          "zero_distance_P_mue_0": 0.00039200000000000004
+        },
+        "fake_delta_deg": 24.65887351019773,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.15628094192908834,
+          "fake_delta_deg": 8.991094237193455,
+          "mimicry_rms_dP": 0.0018480000842723311,
+          "phi21_over_pi": 1.46875,
+          "sin_fake_delta": 0.15628094192908834,
+          "zero_distance_P_mue_0": 0.00039200000000000004
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.10906420546549292,
+          "fake_delta_deg": 6.261373937137233,
+          "mimicry_rms_dP": 0.0007755839033000066,
+          "phi21_over_pi": 1.421875,
+          "sin_fake_delta": 0.10906420546549292,
+          "zero_distance_P_mue_0": 0.00039200000000000004
+        },
+        "mimicry_rms_dP": 0.008573570131608572,
+        "passes_loose_mimicry_2e3": false,
+        "passes_strict_mimicry_1e3": false,
+        "phi21_over_pi": 1.90625,
+        "sin_fake_delta": 0.4172148457105213,
         "zero_distance_P_mue_0": 0.00039200000000000004
       },
       {
         "a11_a22": 0.9848857801796105,
         "abs_alpha21": 0.03,
-        "fake_delta_deg": -177.81541693210602,
-        "mimicry_rms_dP": 0.0032909727952121475,
-        "phi21_over_pi": 1.25,
-        "zero_distance_P_mue_0": 0.0008730000000000002
+        "abs_sin_fake_delta": 0.5976376984641539,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.11492306217642952,
+          "fake_delta_deg": 173.4008125856053,
+          "mimicry_rms_dP": 1.6196374360369295e-05,
+          "phi21_over_pi": 1.359375,
+          "sin_fake_delta": 0.11492306217642952,
+          "zero_distance_P_mue_0": 0.0008729999999999998
+        },
+        "fake_delta_deg": 36.70089694857437,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.20025942199745225,
+          "fake_delta_deg": 11.55212973058223,
+          "mimicry_rms_dP": 0.0019630678437057,
+          "phi21_over_pi": 1.4531249999999998,
+          "sin_fake_delta": 0.20025942199745225,
+          "zero_distance_P_mue_0": 0.000873
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.15395915760184586,
+          "fake_delta_deg": 8.856435805559144,
+          "mimicry_rms_dP": 0.0009039306200717589,
+          "phi21_over_pi": 1.421875,
+          "sin_fake_delta": 0.15395915760184586,
+          "zero_distance_P_mue_0": 0.000873
+        },
+        "mimicry_rms_dP": 0.012498186187647893,
+        "passes_loose_mimicry_2e3": false,
+        "passes_strict_mimicry_1e3": false,
+        "phi21_over_pi": 1.90625,
+        "sin_fake_delta": 0.5976376984641539,
+        "zero_distance_P_mue_0": 0.000873
       },
       {
         "a11_a22": 0.9746794344808963,
         "abs_alpha21": 0.05,
-        "fake_delta_deg": -173.56164023629387,
-        "mimicry_rms_dP": 0.006863518851373638,
-        "phi21_over_pi": 1.25,
+        "abs_sin_fake_delta": 0.8709424561810847,
+        "best_fit_min_rms_mimic": {
+          "abs_sin_fake_delta": 0.04122392499835542,
+          "fake_delta_deg": 2.3626264191395596,
+          "mimicry_rms_dP": 8.820421720470962e-05,
+          "phi21_over_pi": 0.484375,
+          "sin_fake_delta": 0.04122392499835542,
+          "zero_distance_P_mue_0": 0.002375
+        },
+        "fake_delta_deg": 60.56834435497872,
+        "max_abs_sin_delta_loose_mimic_2e3": {
+          "abs_sin_fake_delta": 0.263077567451642,
+          "fake_delta_deg": 15.25275278108895,
+          "mimicry_rms_dP": 0.001522894126234575,
+          "phi21_over_pi": 1.4375,
+          "sin_fake_delta": 0.263077567451642,
+          "zero_distance_P_mue_0": 0.002374999999999999
+        },
+        "max_abs_sin_delta_strict_mimic_1e3": {
+          "abs_sin_fake_delta": 0.226032666532498,
+          "fake_delta_deg": 13.063610091794525,
+          "mimicry_rms_dP": 0.0006639850871073345,
+          "phi21_over_pi": 1.421875,
+          "sin_fake_delta": 0.226032666532498,
+          "zero_distance_P_mue_0": 0.002375
+        },
+        "mimicry_rms_dP": 0.019674270432339575,
+        "passes_loose_mimicry_2e3": false,
+        "passes_strict_mimicry_1e3": false,
+        "phi21_over_pi": 1.90625,
+        "sin_fake_delta": 0.8709424561810847,
         "zero_distance_P_mue_0": 0.002375
       }
     ],
+    "mimicry_thresholds": {
+      "dune_2p5GeV_unitary_cp_half_swing_nu": 0.015619965410221471,
+      "dune_2p5GeV_unitary_cp_half_swing_nubar": 0.009782680663079255,
+      "loose_rms_dP_max": 0.002,
+      "rationale": "Genuine probability mimicry requires rms_dP <= 1e-3 (roughly < 7% of the DUNE 2.5 GeV unitary CP half-swing); larger unconstrained |sin(delta_fake)| shifts carry rms_dP = 0.0022-0.0197 and are shifted fits rather than faithful mimics.",
+      "strict_rms_dP_max": 0.001
+    },
     "note": "Exact non-unitary P_mue(L=0) = alpha11^2 |alpha21|^2 enables near-detector bounds to break the MTV mimicry.",
+    "selection_criterion": "max |sin(delta_fake)| over phi_21 in [0, 2*pi) (128-point scan)",
     "true_delta_deg": 0.0,
     "zero_distance_exact_theorem_err": 2.168404344971009e-19
   },

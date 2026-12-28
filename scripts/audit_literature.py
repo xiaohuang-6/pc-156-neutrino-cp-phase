@@ -177,6 +177,18 @@ def main() -> None:
             pg["max_p_diff_IO"], 0.0, 0.05,
             note=f"DISCREPANCIES CAUGHT ({len(pg['flagged_discrepancies_gt_0p1sig_or_0p03p'])} flagged rows): (i) 'Reac vs IC19' IO prints chi2/n=0.88/2, p=0.64, #sigma=0.84 (exact 0.462 sig, diff 0.378 sig); (ii) 'NOvA vs T2K vs React vs IC24' IO prints 8.2/7, p=0.27 (exact p=0.315, diff 0.045).",
         ),
+        check_item(
+            "C21", "DUNE Collaboration (arXiv:2006.16043, Eur. Phys. J. C 80, 978)", "Table 6 (336 kt*MW*yr NO/IO main appearance rates)",
+            "RMS relative error across all 8 main NO/IO x (0, -pi/2) FHC nu_e and RHC nubar_e appearance counts (Gamma shape)",
+            t5["dune_2006_16043_table6_validation"]["main_rates_rms_rel_err"], 0.0, 0.02,
+            note="Anchored to right-sign + wrong-sign Table 6 totals (1395+14 FHC, 164+95 RHC at NO -pi/2) and Table 7 disappearance totals.",
+        ),
+        check_item(
+            "C22", "DUNE Collaboration (arXiv:2006.16043, Eur. Phys. J. C 80, 978)", "Table 11 (5sigma CPV at -pi/2, 334 kt*MW*yr)",
+            "Model Asimov sqrt(dchi2) at 334 kt*MW*yr, delta=-pi/2 compared to published 5.0 sigma milestone",
+            t5["sensitivity_curves"]["dune_2006_16043_table11_validation"]["5sigma_m90_at_334ktMWyr"]["model_sigma"], 5.0, 1.0,
+            note="Published Table 11 uses full ND+FD covariance & energy-scale nuisances; binned norm-pull surrogate matches within 1 sigma.",
+        ),
     ]
 
     manual_only: List[Dict] = [
@@ -207,8 +219,8 @@ def main() -> None:
         },
         {
             "id": "M06",
-            "source": "DUNE TDR Vol. II (arXiv:2002.03005, 2020)",
-            "scope": "1300 km LArTPC broadband physics benchmarks used for exposure-scale calibration (full GLoBES/detector MC not redistributed).",
+            "source": "DUNE Collaboration (arXiv:2006.16043; TDR Vol. II arXiv:2002.03005)",
+            "scope": "1285 km LArTPC Tables 5-8 & Table 11 event-rate and milestone benchmarks used for Theorem 5.2 calibration (full GLoBES/detector MC & toy-throw ensembles not redistributed).",
         },
         {
             "id": "M07",

@@ -1,7 +1,7 @@
-"""Complete verification & 25-test adversarial tamper suite for PC-156.
+"""Complete verification & 27-test adversarial tamper suite for PC-156.
 
 Usage:
-  python3 -B scripts/check_all.py                  # verify data, audit, C++17, manifest, 25 tamper tests
+  python3 -B scripts/check_all.py                  # verify data, audit, C++17, manifest, 27 tamper tests
   python3 -B scripts/check_all.py --recompute      # recompute T1-T5 + audit first, then verify
   python3 -B scripts/check_all.py --skip-manifest  # skip manifest check (before manifest build)
 
@@ -180,11 +180,23 @@ def verify_physics_and_data(repo_root: pathlib.Path) -> Tuple[bool, str]:
         return False, "T4 C++ vs Python NSI mismatch"
     if not (t4["non_unitarity_mimicry"]["zero_distance_exact_theorem_err"] < 1e-15):
         return False, "T4 zero-distance theorem mismatch"
+    nu_m = t4["non_unitarity_mimicry"]
+    if "mimicry_thresholds" not in nu_m or "sin(delta_fake)" not in nu_m.get("selection_criterion", ""):
+        return False, "T4 non-unitarity mimicry criterion/threshold metadata missing"
+    nu_05 = next((r for r in nu_m["baseline_dune_2p5GeV"] if abs(r["abs_alpha21"] - 0.05) < 1e-9), None)
+    if nu_05 is None or nu_05["abs_sin_fake_delta"] < 0.7:
+        return False, f"T4 non-unitarity |a21|=0.05 did not select max |sin(delta_fake)|: {nu_05}"
     if not (t4["fisher_cramer_rao"]["max_fd_step_h_vs_h2_rel_diff"] < 1e-6):
         return False, "T4 Fisher FD instability"
 
     if not (t5["nufit60_pg24_audit"]["n_rows"] == 19):
         return False, "T5 PG24 row count != 19"
+    if not (
+        t5["dune_336_calibration_table"]["rhc_total_osc_m90"] == 259.0
+        and t5["dune_2006_16043_table6_validation"]["main_rates_rms_rel_err"] < 0.02
+        and abs(t5["sensitivity_curves"]["dune_2006_16043_table11_validation"]["5sigma_m90_at_334ktMWyr"]["model_sigma"] - 5.0) <= 1.0
+    ):
+        return False, "T5 DUNE arXiv:2006.16043 Table 6/11 calibration check failed"
     app5 = t5["app24_poisson_rate_model"]
     no_eq = app5["NO"]["Joint"]["delta_bf_deg_equivalent"]
     if not (len(no_eq) == 2 and abs(no_eq[0] - (-161.3319735847)) < 1e-2 and abs(no_eq[1] - (-18.6680264153)) < 1e-2):
@@ -207,7 +219,7 @@ def verify_physics_and_data(repo_root: pathlib.Path) -> Tuple[bool, str]:
 
 
 def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
-    """25 genuine adversarial math, physics, CLI, and manifest tamper tests."""
+    """27 genuine adversarial math, physics, CLI, and manifest tamper tests."""
     tests: List[Tuple[str, Callable[[], bool]]] = []
 
     def t01_pmns_unitarity_rejects_perturbation():
@@ -393,6 +405,22 @@ def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
             (tr / "data/results_t5.json").write_text(json.dumps(d))
         return _with_temp_repo(mut, verify_physics_and_data)
 
+    def t26_tamper_t4_nu_cp_conserving_selection_rejected():
+        def mut(tr):
+            d = json.loads((tr / "data/results_t4.json").read_text())
+            row = next(r for r in d["non_unitarity_mimicry"]["baseline_dune_2p5GeV"] if abs(r["abs_alpha21"] - 0.05) < 1e-9)
+            row["fake_delta_deg"] = -173.5616
+            row["abs_sin_fake_delta"] = abs(math.sin(math.radians(-173.5616)))
+            (tr / "data/results_t4.json").write_text(json.dumps(d))
+        return _with_temp_repo(mut, verify_physics_and_data)
+
+    def t27_tamper_t5_dune_inflated_rates_rejected():
+        def mut(tr):
+            d = json.loads((tr / "data/results_t5.json").read_text())
+            d["dune_336_calibration_table"]["rhc_total_osc_m90"] = 680.0
+            (tr / "data/results_t5.json").write_text(json.dumps(d))
+        return _with_temp_repo(mut, verify_physics_and_data)
+
     tests = [
         ("T01_pmns_unitarity_rejects_perturbation", t01_pmns_unitarity_rejects_perturbation),
         ("T02_jarlskog_rephasing_rejects_unbalanced", t02_jarlskog_rephasing_rejects_unbalanced),
@@ -419,6 +447,8 @@ def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
         ("T23_tamper_t2_matter_peak_enclosure_rejected", t23_tamper_t2_matter_peak_enclosure_rejected),
         ("T24_tamper_t3_dune_same_oct_only_rejected", t24_tamper_t3_dune_same_oct_only_rejected),
         ("T25_tamper_t5_unprofiled_cpc_rejected", t25_tamper_t5_unprofiled_cpc_rejected),
+        ("T26_tamper_t4_nu_cp_conserving_selection_rejected", t26_tamper_t4_nu_cp_conserving_selection_rejected),
+        ("T27_tamper_t5_dune_inflated_rates_rejected", t27_tamper_t5_dune_inflated_rates_rejected),
     ]
     details = []
     passed = 0

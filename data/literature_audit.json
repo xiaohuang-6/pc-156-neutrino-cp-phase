@@ -236,10 +236,34 @@
       "passed": true,
       "source": "NuFIT 6.0 (arXiv:2410.05380, JHEP 12 (2024) 216)",
       "tol": 0.05
+    },
+    {
+      "abs_err": 0.007545020524406004,
+      "claim": "RMS relative error across all 8 main NO/IO x (0, -pi/2) FHC nu_e and RHC nubar_e appearance counts (Gamma shape)",
+      "expected": 0.0,
+      "id": "C21",
+      "location": "Table 6 (336 kt*MW*yr NO/IO main appearance rates)",
+      "measured": 0.007545020524406004,
+      "note": "Anchored to right-sign + wrong-sign Table 6 totals (1395+14 FHC, 164+95 RHC at NO -pi/2) and Table 7 disappearance totals.",
+      "passed": true,
+      "source": "DUNE Collaboration (arXiv:2006.16043, Eur. Phys. J. C 80, 978)",
+      "tol": 0.02
+    },
+    {
+      "abs_err": 0.017338707457762226,
+      "claim": "Model Asimov sqrt(dchi2) at 334 kt*MW*yr, delta=-pi/2 compared to published 5.0 sigma milestone",
+      "expected": 5.0,
+      "id": "C22",
+      "location": "Table 11 (5sigma CPV at -pi/2, 334 kt*MW*yr)",
+      "measured": 5.017338707457762,
+      "note": "Published Table 11 uses full ND+FD covariance & energy-scale nuisances; binned norm-pull surrogate matches within 1 sigma.",
+      "passed": true,
+      "source": "DUNE Collaboration (arXiv:2006.16043, Eur. Phys. J. C 80, 978)",
+      "tol": 1.0
     }
   ],
-  "checked_by_calculation_count": 21,
-  "checked_by_calculation_passed": 21,
+  "checked_by_calculation_count": 23,
+  "checked_by_calculation_passed": 23,
   "discrepancies_caught": [
     {
       "items": [
@@ -297,8 +321,8 @@
     },
     {
       "id": "M06",
-      "scope": "1300 km LArTPC broadband physics benchmarks used for exposure-scale calibration (full GLoBES/detector MC not redistributed).",
-      "source": "DUNE TDR Vol. II (arXiv:2002.03005, 2020)"
+      "scope": "1285 km LArTPC Tables 5-8 & Table 11 event-rate and milestone benchmarks used for Theorem 5.2 calibration (full GLoBES/detector MC & toy-throw ensembles not redistributed).",
+      "source": "DUNE Collaboration (arXiv:2006.16043; TDR Vol. II arXiv:2002.03005)"
     },
     {
       "id": "M07",

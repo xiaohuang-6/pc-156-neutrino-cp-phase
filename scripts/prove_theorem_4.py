@@ -144,55 +144,101 @@ def nsi_dgp_reconciliation() -> Dict:
 
 
 def nonunitarity_mimicry_scan() -> Dict:
-    """Exact fake delta_CP induced from CP-conserving delta_true=0 by non-unitarity alpha_21."""
+    """Exact fake delta_CP induced from CP-conserving delta_true=0 by non-unitarity alpha_21.
+
+    Fixes selection to maximize |sin(delta_fake)| (NOT |delta_fake|, which spuriously picks
+    CP-conserving phases near +/-180 deg) and explicitly enforces quantitative goodness-of-fit
+    thresholds (strict mimicry: rms_dP <= 1e-3; loose: rms_dP <= 2e-3) alongside the
+    unconstrained max |sin(delta_fake)| fit and the closest-matching (min rms_dP) fit.
+    """
     p = PARAMS_SETS["nufit60_ic24_sk_no"]
     s12_2, s13_2, s23_2 = p["s12_2"], p["s13_2"], 0.55
     dm21 = p["dm21"]
     dm31 = dm31_from_params(p)
 
-    # Scan |alpha_21| and find the worst-case fake |sin(delta_fake)| matching (P_nu, P_nubar) at DUNE (1300 km, 2.5 GeV)
-    # Note: impose triangle/Cauchy-Schwarz unitarity bound |alpha_21| <= sqrt((1 - a11^2)(1 - a22^2))
-    # Set a11 = a22 = 1 - 0.5 * |alpha_21| (saturated minimal deviation, actually a11^2 = 1 - |a21| => ~1 - 0.5|a21|)
+    # Reference unitary CP half-swing at DUNE (1300 km, 2.5 GeV) to contextualize rms_dP thresholds
+    d_ref = np.linspace(-math.pi, math.pi, 180, endpoint=False)
+    p_nu_ref = [osc_probs_matrix(s12_2, s13_2, s23_2, float(d), dm21, dm31, 1300.0, 2.5, 2.848, 0.5, False)[0, 1] for d in d_ref]
+    p_nb_ref = [osc_probs_matrix(s12_2, s13_2, s23_2, float(d), dm21, dm31, 1300.0, 2.5, 2.848, 0.5, True)[0, 1] for d in d_ref]
+    cp_half_swing_nu = 0.5 * (max(p_nu_ref) - min(p_nu_ref))
+    cp_half_swing_nb = 0.5 * (max(p_nb_ref) - min(p_nb_ref))
+    rms_thresh_strict = 1.0e-3
+    rms_thresh_loose = 2.0e-3
+
+    # Scan |alpha_21| with saturated minimal diagonal deviation a11 = a22 = sqrt(1 - |alpha_21|)
     scan = []
     for amp21 in [0.0, 0.005, 0.01, 0.02, 0.03, 0.05]:
         a11 = math.sqrt(1.0 - amp21)
         a22 = math.sqrt(1.0 - amp21)
         a33 = 1.0
-        best_shift = 0.0
-        best_row = None
-        for phi21 in np.linspace(0.0, 2.0 * math.pi, 16, endpoint=False):
+        best_sin_unc = None
+        best_sin_1e3 = None
+        best_sin_2e3 = None
+        best_min_rms = None
+        for phi21 in np.linspace(0.0, 2.0 * math.pi, 128, endpoint=False):
             a21 = complex(amp21 * math.cos(float(phi21)), amp21 * math.sin(float(phi21)))
             P_nu, p0 = osc_probs_nonunitary(s12_2, s13_2, s23_2, 0.0, dm21, dm31, 1300.0, 2.5, a11, a22, a33, a21, rho=2.848, antineutrino=False)
             P_nb, _ = osc_probs_nonunitary(s12_2, s13_2, s23_2, 0.0, dm21, dm31, 1300.0, 2.5, a11, a22, a33, a21, rho=2.848, antineutrino=True)
             t1, t2 = float(P_nu[0, 1]), float(P_nb[0, 1])
 
-            # Fit standard unitary delta_fake (and s13_2 free or fixed) to mimic (t1, t2)
+            # Fit standard unitary delta_fake at fixed (s12_2, s13_2, s23_2, dm21, dm31)
             def obj(d_arr):
                 p1 = osc_probs_matrix(s12_2, s13_2, s23_2, float(d_arr[0]), dm21, dm31, 1300.0, 2.5, 2.848, 0.5, False)[0, 1]
                 p2 = osc_probs_matrix(s12_2, s13_2, s23_2, float(d_arr[0]), dm21, dm31, 1300.0, 2.5, 2.848, 0.5, True)[0, 1]
                 return (p1 - t1) ** 2 + (p2 - t2) ** 2
-            dg = np.linspace(-math.pi, math.pi, 48, endpoint=False)
+            dg = np.linspace(-math.pi, math.pi, 72, endpoint=False)
             d0 = float(dg[int(np.argmin([obj([x]) for x in dg]))])
-            sol = opt.minimize(obj, [d0], method="Nelder-Mead", options={"xatol": 1e-10})
+            sol = opt.minimize(obj, [d0], method="Nelder-Mead", options={"xatol": 1e-11, "fatol": 1e-24})
             d_fake = ((float(sol.x[0]) + math.pi) % (2.0 * math.pi)) - math.pi
-            shift = abs(d_fake)
-            if best_row is None or shift > best_shift:
-                best_shift = shift
-                best_row = {
-                    "abs_alpha21": amp21,
-                    "a11_a22": a11,
-                    "phi21_over_pi": float(phi21) / math.pi,
-                    "fake_delta_deg": math.degrees(d_fake),
-                    "mimicry_rms_dP": math.sqrt(float(sol.fun) / 2.0),
-                    "zero_distance_P_mue_0": p0,
-                }
-        scan.append(best_row)
+            sin_df = math.sin(d_fake)
+            abs_sin_df = abs(sin_df)
+            rms = math.sqrt(float(sol.fun) / 2.0)
+            entry = {
+                "phi21_over_pi": float(phi21) / math.pi,
+                "fake_delta_deg": math.degrees(d_fake),
+                "sin_fake_delta": sin_df,
+                "abs_sin_fake_delta": abs_sin_df,
+                "mimicry_rms_dP": rms,
+                "zero_distance_P_mue_0": p0,
+            }
+            if best_sin_unc is None or abs_sin_df > best_sin_unc["abs_sin_fake_delta"]:
+                best_sin_unc = entry
+            if rms <= rms_thresh_strict and (best_sin_1e3 is None or abs_sin_df > best_sin_1e3["abs_sin_fake_delta"]):
+                best_sin_1e3 = entry
+            if rms <= rms_thresh_loose and (best_sin_2e3 is None or abs_sin_df > best_sin_2e3["abs_sin_fake_delta"]):
+                best_sin_2e3 = entry
+            if best_min_rms is None or rms < best_min_rms["mimicry_rms_dP"]:
+                best_min_rms = entry
+        scan.append({
+            "abs_alpha21": amp21,
+            "a11_a22": a11,
+            "zero_distance_P_mue_0": best_sin_unc["zero_distance_P_mue_0"],
+            # Top-level primary fields reflect unconstrained max |sin(delta_fake)| (with explicit residual!)
+            "phi21_over_pi": best_sin_unc["phi21_over_pi"],
+            "fake_delta_deg": best_sin_unc["fake_delta_deg"],
+            "sin_fake_delta": best_sin_unc["sin_fake_delta"],
+            "abs_sin_fake_delta": best_sin_unc["abs_sin_fake_delta"],
+            "mimicry_rms_dP": best_sin_unc["mimicry_rms_dP"],
+            "passes_strict_mimicry_1e3": bool(best_sin_unc["mimicry_rms_dP"] <= rms_thresh_strict),
+            "passes_loose_mimicry_2e3": bool(best_sin_unc["mimicry_rms_dP"] <= rms_thresh_loose),
+            "max_abs_sin_delta_strict_mimic_1e3": best_sin_1e3,
+            "max_abs_sin_delta_loose_mimic_2e3": best_sin_2e3,
+            "best_fit_min_rms_mimic": best_min_rms,
+        })
 
     # Verify exact zero-distance theorem at L=0
     P_zd, p0_pred = osc_probs_nonunitary(s12_2, s13_2, s23_2, 0.3, dm21, dm31, 0.0, 2.5, 0.99, 0.99, 1.0, 0.015 * np.exp(1j * 1.2), rho=2.848)
     zd_err = abs(float(P_zd[0, 1]) - p0_pred)
     return {
         "true_delta_deg": 0.0,
+        "selection_criterion": "max |sin(delta_fake)| over phi_21 in [0, 2*pi) (128-point scan)",
+        "mimicry_thresholds": {
+            "strict_rms_dP_max": rms_thresh_strict,
+            "loose_rms_dP_max": rms_thresh_loose,
+            "dune_2p5GeV_unitary_cp_half_swing_nu": float(cp_half_swing_nu),
+            "dune_2p5GeV_unitary_cp_half_swing_nubar": float(cp_half_swing_nb),
+            "rationale": "Genuine probability mimicry requires rms_dP <= 1e-3 (roughly < 7% of the DUNE 2.5 GeV unitary CP half-swing); larger unconstrained |sin(delta_fake)| shifts carry rms_dP = 0.0022-0.0197 and are shifted fits rather than faithful mimics.",
+        },
         "baseline_dune_2p5GeV": scan,
         "zero_distance_exact_theorem_err": zd_err,
         "note": "Exact non-unitary P_mue(L=0) = alpha11^2 |alpha21|^2 enables near-detector bounds to break the MTV mimicry.",
