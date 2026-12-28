@@ -2,51 +2,127 @@
   "app24_poisson_rate_model": {
     "IO": {
       "Joint": {
-        "G2_min": 6.046153022150134,
-        "delta_bf_deg": -90.0,
+        "G2_min": 6.046153022150142,
+        "delta_bf_deg_equivalent": [
+          -90.0
+        ],
+        "hits_s23_boundary": false,
+        "hits_sin_delta_boundary": true,
         "label": "Joint_IO",
-        "s23_2_bf": 0.5800926790175308
+        "s23_2_bf": 0.5800926826433662,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": -1.0
       },
       "NOvA": {
-        "G2_min": 0.31442563610426966,
-        "delta_bf_deg": -90.0,
+        "G2_min": 0.3144256361041826,
+        "delta_bf_deg_equivalent": [
+          -90.0
+        ],
+        "hits_s23_boundary": false,
+        "hits_sin_delta_boundary": true,
         "label": "NOvA_IO",
-        "s23_2_bf": 0.521017639438326
+        "s23_2_bf": 0.5210176450973649,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": -1.0
       },
       "T2K": {
         "G2_min": 4.46824978879047,
-        "delta_bf_deg": -90.0,
+        "delta_bf_deg_equivalent": [
+          -90.0
+        ],
+        "hits_s23_boundary": true,
+        "hits_sin_delta_boundary": true,
         "label": "T2K_IO",
-        "s23_2_bf": 0.6
+        "s23_2_bf": 0.6,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": -1.0
       },
-      "delta_G2_CP_conserv_at_joint_s23": 15.635662938400468,
-      "rate_only_chi2_PG_2dof": 1.2634775972553935,
-      "rate_only_p_PG_2dof": 0.5316665357722661
+      "cp_conserving_refit": {
+        "G2_min": 20.34475705542993,
+        "delta_deg_equivalent": [
+          0.0,
+          180.0
+        ],
+        "hits_s23_boundary": true,
+        "s23_2_bf": 0.599999986060598
+      },
+      "delta_G2_CP_conserv_profiled_s23": 14.298604033279789,
+      "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 15.635662662728658,
+      "rate_only_delta_G2_PG": 1.2634775972554886
     },
     "NO": {
       "Joint": {
-        "G2_min": 8.915239304929589,
-        "delta_bf_deg": -161.33197358470375,
+        "G2_min": 8.915239304929221,
+        "delta_bf_deg_equivalent": [
+          -161.33194058746994,
+          -18.66805941253006
+        ],
+        "hits_s23_boundary": false,
+        "hits_sin_delta_boundary": false,
         "label": "Joint_NO",
-        "s23_2_bf": 0.5213598086256114
+        "s23_2_bf": 0.5213597639834127,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": -0.32008490098090586
       },
       "NOvA": {
-        "G2_min": 2.778331096409776e-12,
-        "delta_bf_deg": 9.332580336803415,
+        "G2_min": 6.1856088691891395e-15,
+        "delta_bf_deg_equivalent": [
+          9.332642938435072,
+          170.66735706156493
+        ],
+        "hits_s23_boundary": false,
+        "hits_sin_delta_boundary": false,
         "label": "NOvA_NO",
-        "s23_2_bf": 0.49076312250121845
+        "s23_2_bf": 0.4907632224249884,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": 0.16216603294877183
       },
       "T2K": {
-        "G2_min": 1.9220437567317563,
-        "delta_bf_deg": -90.0,
+        "G2_min": 1.9220437567317457,
+        "delta_bf_deg_equivalent": [
+          -90.0
+        ],
+        "hits_s23_boundary": false,
+        "hits_sin_delta_boundary": true,
         "label": "T2K_NO",
-        "s23_2_bf": 0.5866033615849351
+        "s23_2_bf": 0.5866033674303822,
+        "s23_2_bounds": [
+          0.42,
+          0.6
+        ],
+        "sin_delta_bf": -1.0
       },
-      "delta_G2_CP_conserv_at_joint_s23": 1.0524929875662448,
-      "rate_only_chi2_PG_2dof": 6.993195548195054,
-      "rate_only_p_PG_2dof": 0.030300296710242126
+      "cp_conserving_refit": {
+        "G2_min": 9.428127477855176,
+        "delta_deg_equivalent": [
+          0.0,
+          180.0
+        ],
+        "hits_s23_boundary": false,
+        "s23_2_bf": 0.5520008855570772
+      },
+      "delta_G2_CP_conserv_profiled_s23": 0.5128881729259547,
+      "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 1.0524945811551074,
+      "rate_only_delta_G2_PG": 6.99319554819747
     },
-    "dG2_IO_minus_NO": -2.869086282779455,
+    "calibration_note": "No Gaussian sigma equivalents or calibrated p-values are reported for delta_G2_CP_conserv_profiled_s23 or rate_only_delta_G2_PG because the test is not calibrated for the fitted nuisance parameter s23^2 or the parameter boundaries (sin(delta) in [-1, 1] and s23^2 box).",
+    "dG2_IO_minus_NO": -2.8690862827790795,
+    "model_description": "Approximate rate-only phenomenological appearance parameterization (NuFIT 6.0 arXiv:2410.05380 Eqs. eq:Nnu/eq:Nan) with fixed A=0.05 (T2K), A=0.10 (NOvA), C'=0.28, no energy spectrum, and no systematics/correlations.",
     "published_t2k_nova_2025_benchmark": {
       "IO_delta_3sigma_pi": [
         -0.92,
@@ -63,6 +139,252 @@
         0.76
       ],
       "source": "arXiv:2510.19888v2 (Nature 646, 818, 2025)"
+    },
+    "s23_box_0p42_to_0p60": {
+      "IO": {
+        "Joint": {
+          "G2_min": 6.046153022150142,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "Joint_IO",
+          "s23_2_bf": 0.5800926826433662,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "NOvA": {
+          "G2_min": 0.3144256361041826,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "NOvA_IO",
+          "s23_2_bf": 0.5210176450973649,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "T2K": {
+          "G2_min": 4.46824978879047,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": true,
+          "hits_sin_delta_boundary": true,
+          "label": "T2K_IO",
+          "s23_2_bf": 0.6,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "cp_conserving_refit": {
+          "G2_min": 20.34475705542993,
+          "delta_deg_equivalent": [
+            0.0,
+            180.0
+          ],
+          "hits_s23_boundary": true,
+          "s23_2_bf": 0.599999986060598
+        },
+        "delta_G2_CP_conserv_profiled_s23": 14.298604033279789,
+        "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 15.635662662728658,
+        "rate_only_delta_G2_PG": 1.2634775972554886
+      },
+      "NO": {
+        "Joint": {
+          "G2_min": 8.915239304929221,
+          "delta_bf_deg_equivalent": [
+            -161.33194058746994,
+            -18.66805941253006
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": false,
+          "label": "Joint_NO",
+          "s23_2_bf": 0.5213597639834127,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": -0.32008490098090586
+        },
+        "NOvA": {
+          "G2_min": 6.1856088691891395e-15,
+          "delta_bf_deg_equivalent": [
+            9.332642938435072,
+            170.66735706156493
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": false,
+          "label": "NOvA_NO",
+          "s23_2_bf": 0.4907632224249884,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": 0.16216603294877183
+        },
+        "T2K": {
+          "G2_min": 1.9220437567317457,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "T2K_NO",
+          "s23_2_bf": 0.5866033674303822,
+          "s23_2_bounds": [
+            0.42,
+            0.6
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "cp_conserving_refit": {
+          "G2_min": 9.428127477855176,
+          "delta_deg_equivalent": [
+            0.0,
+            180.0
+          ],
+          "hits_s23_boundary": false,
+          "s23_2_bf": 0.5520008855570772
+        },
+        "delta_G2_CP_conserv_profiled_s23": 0.5128881729259547,
+        "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 1.0524945811551074,
+        "rate_only_delta_G2_PG": 6.99319554819747
+      },
+      "dG2_IO_minus_NO": -2.8690862827790795
+    },
+    "s23_wide_0p01_to_0p99": {
+      "IO": {
+        "Joint": {
+          "G2_min": 6.046153022150113,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "Joint_IO",
+          "s23_2_bf": 0.5800926802543674,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "NOvA": {
+          "G2_min": 0.31442563610418794,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "NOvA_IO",
+          "s23_2_bf": 0.52101764082559,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "T2K": {
+          "G2_min": 3.8142239250705288,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "T2K_IO",
+          "s23_2_bf": 0.6670353849037751,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "cp_conserving_refit": {
+          "G2_min": 18.26243425730081,
+          "delta_deg_equivalent": [
+            0.0,
+            180.0
+          ],
+          "hits_s23_boundary": false,
+          "s23_2_bf": 0.67321015834961
+        },
+        "delta_G2_CP_conserv_profiled_s23": 12.216281235150698,
+        "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 15.635662844363955,
+        "rate_only_delta_G2_PG": 1.9175034609753965
+      },
+      "NO": {
+        "Joint": {
+          "G2_min": 8.915239304929017,
+          "delta_bf_deg_equivalent": [
+            -161.33195729964584,
+            -18.668042700354164
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": false,
+          "label": "Joint_NO",
+          "s23_2_bf": 0.5213597855082404,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": -0.32008462464414567
+        },
+        "NOvA": {
+          "G2_min": -1.8342258338951327e-14,
+          "delta_bf_deg_equivalent": [
+            9.33263907683098,
+            170.667360923169
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": false,
+          "label": "NOvA_NO",
+          "s23_2_bf": 0.4907632184292371,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": 0.16216596644317632
+        },
+        "T2K": {
+          "G2_min": 1.9220437567317408,
+          "delta_bf_deg_equivalent": [
+            -90.0
+          ],
+          "hits_s23_boundary": false,
+          "hits_sin_delta_boundary": true,
+          "label": "T2K_NO",
+          "s23_2_bf": 0.5866033672598425,
+          "s23_2_bounds": [
+            0.01,
+            0.99
+          ],
+          "sin_delta_bf": -1.0
+        },
+        "cp_conserving_refit": {
+          "G2_min": 9.42812747785517,
+          "delta_deg_equivalent": [
+            0.0,
+            180.0
+          ],
+          "hits_s23_boundary": false,
+          "s23_2_bf": 0.5520008880400421
+        },
+        "delta_G2_CP_conserv_profiled_s23": 0.5128881729261536,
+        "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": 1.052493812785162,
+        "rate_only_delta_G2_PG": 6.993195548197295
+      },
+      "dG2_IO_minus_NO": -2.8690862827789037
     }
   },
   "dune_336_calibration_table": {

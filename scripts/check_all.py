@@ -1,7 +1,7 @@
-"""Complete verification & 22-test adversarial tamper suite for PC-156.
+"""Complete verification & 25-test adversarial tamper suite for PC-156.
 
 Usage:
-  python3 -B scripts/check_all.py                  # verify data, audit, C++17, manifest, 22 tamper tests
+  python3 -B scripts/check_all.py                  # verify data, audit, C++17, manifest, 25 tamper tests
   python3 -B scripts/check_all.py --recompute      # recompute T1-T5 + audit first, then verify
   python3 -B scripts/check_all.py --skip-manifest  # skip manifest check (before manifest build)
 
@@ -113,11 +113,67 @@ def verify_physics_and_data(repo_root: pathlib.Path) -> Tuple[bool, str]:
     hs_chk = t2["matter_resonance_and_enhancement"]["harrison_scott_9912435_two_resonance_check"]
     if not (hs_chk["threefold_max_unitary_err"] < 1e-13 and hs_chk["J_m_minus_ceiling_err"] < 1e-14):
         return False, "T2 HS threefold maximal mixing check invalid"
+    mr2 = t2["matter_resonance_and_enhancement"]
+    if not mr2.get("cubic_disc_prime_certified_all_3_real_roots", False):
+        return False, "T2 cubic disc' certification missing"
+    sp2 = mr2["exact_solar_enhancement_peak"]
+    import flint as _flint
+    from decimal import Decimal as _Decimal
+    _flint.ctx.dps = 80
+    def _arb_dec(v):
+        d = _Decimal(str(v))
+        sg, dg, ex = d.as_tuple()
+        n = int("".join(str(x) for x in dg)) * (-1 if sg else 1)
+        return _flint.arb(n * (10 ** ex)) if ex >= 0 else _flint.arb(n) / _flint.arb(10 ** (-ex))
+    _ni = mr2["nominal_exact_decimal_inputs"]
+    _s12, _s13, _d21, _d31 = _arb_dec(_ni["s12_2"]), _arb_dec(_ni["s13_2"]), _arb_dec(_ni["dm21_ev2"]), _arb_dec(_ni["dm31_ev2"])
+    _c12, _c13 = 1 - _s12, 1 - _s13
+    _a = _arb_dec(sp2["A_ev2"])
+    _tr = _d21 + _d31 + _a
+    _c1 = _d21 * _d31 + _a * (_d21 * (1 - _s12 * _c13) + _d31 * _c13)
+    _det = _a * _d21 * _d31 * _c12 * _c13
+    _disc = _tr * _tr * _c1 * _c1 - 4 * _c1 ** 3 - 4 * _tr ** 3 * _det - 27 * _det * _det + 18 * _tr * _c1 * _det
+    _R_recomp = (_d21 * _d31 * (_d31 - _d21)) / _disc.sqrt()
+    if not (
+        _flint.arb(sp2["R_Jm_over_Jvac_lower"]) <= _R_recomp.lower()
+        and _R_recomp.upper() <= _flint.arb(sp2["R_Jm_over_Jvac_upper"])
+        and sp2["R_reported_A_enclosed"]
+    ):
+        return False, "T2 matter peak reported A not enclosed by R interval"
 
     if not (t3["magic_baseline"]["suppression_factor"] > 10.0):
         return False, "T3 magic baseline suppression too weak"
     if not (len(t3["eightfold_clones_minus0p35pi"]) == 3):
         return False, "T3 clone sets incomplete"
+    for cset in list(t3["eightfold_clones_minus0p35pi"]) + [t3["t2k_minus0p5pi"]]:
+        if not cset.get("generating_point_recovered", False):
+            return False, f"T3 generating point not recovered in {cset['experiment']}"
+        all_sols = [s for b in cset["branches"] for s in b["exact_free_s13_solutions_found"]]
+        n_nongen = sum(1 for s in all_sols if not s["is_true_point"])
+        if len(all_sols) != cset["total_solutions_found_incl_generating"] or n_nongen != cset["distinct_non_generating_clones_found"]:
+            return False, f"T3 inconsistent solution count in {cset['experiment']}"
+        if cset["wrong_MO_reactor_fixed_min_residual_both_octants"] > min(
+            cset["wrong_MO_reactor_fixed_min_residual_same_oct"],
+            cset["wrong_MO_reactor_fixed_min_residual_flip_oct"],
+        ) + 1e-15:
+            return False, f"T3 both-octant min residual inconsistent in {cset['experiment']}"
+    t2k_c = next(c for c in t3["eightfold_clones_minus0p35pi"] if c["experiment"] == "T2K")
+    t2k_flip = [
+        s for b in t2k_c["branches"] if b["ordering"] == "NO" and b["octant_branch"] == "flip_oct"
+        for s in b["exact_free_s13_solutions_found"]
+        if abs(s["s13_2"] - 0.028573814331707) < 1e-9 and abs(s["delta_deg"] - (-127.5992047134)) < 1e-6
+    ]
+    if len(t2k_flip) != 1:
+        return False, "T3 missing T2K flip-octant solution near (0.44, 0.028573814331707, -127.5992047134 deg)"
+    dune_c = next(c for c in t3["eightfold_clones_minus0p35pi"] if c["experiment"] == "DUNE")
+    if not (
+        abs(
+            dune_c["wrong_MO_reactor_fixed_min_residual_both_octants"]
+            - dune_c["wrong_MO_reactor_fixed_min_residual_flip_oct"]
+        ) < 1e-12
+        and dune_c["wrong_MO_reactor_fixed_best_octant"] == "flip_oct"
+    ):
+        return False, "T3 DUNE ordering comparison must minimize over both octants (flip_oct is smaller)"
 
     nsi_em = t4["nsi_dgp_reconciliation"]["exact_3fl_reconciliation"]["emu"]
     if not (nsi_em["cpp_vs_py_nova_abs_err"] < 1e-13):
@@ -129,6 +185,16 @@ def verify_physics_and_data(repo_root: pathlib.Path) -> Tuple[bool, str]:
 
     if not (t5["nufit60_pg24_audit"]["n_rows"] == 19):
         return False, "T5 PG24 row count != 19"
+    app5 = t5["app24_poisson_rate_model"]
+    no_eq = app5["NO"]["Joint"]["delta_bf_deg_equivalent"]
+    if not (len(no_eq) == 2 and abs(no_eq[0] - (-161.3319735847)) < 1e-2 and abs(no_eq[1] - (-18.6680264153)) < 1e-2):
+        return False, f"T5 NO joint equivalent phases missing or wrong: {no_eq}"
+    for ord_k in ("NO", "IO"):
+        b = app5[ord_k]
+        if b["delta_G2_CP_conserv_profiled_s23"] > b["delta_G2_CP_conserv_unprofiled_fixed_s23_reference"] + 1e-12:
+            return False, f"T5 {ord_k} profiled CPC delta G2 exceeds unprofiled reference"
+    if not (abs(app5["NO"]["delta_G2_CP_conserv_profiled_s23"] - 0.512888) < 1e-3):
+        return False, f"T5 NO profiled CPC delta G2 unexpected: {app5['NO']['delta_G2_CP_conserv_profiled_s23']}"
 
     chk = aud["checked_by_calculation"]
     if not chk or aud["checked_by_calculation_passed"] != len(chk):
@@ -141,7 +207,7 @@ def verify_physics_and_data(repo_root: pathlib.Path) -> Tuple[bool, str]:
 
 
 def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
-    """22 genuine adversarial math, physics, CLI, and manifest tamper tests."""
+    """25 genuine adversarial math, physics, CLI, and manifest tamper tests."""
     tests: List[Tuple[str, Callable[[], bool]]] = []
 
     def t01_pmns_unitarity_rejects_perturbation():
@@ -305,6 +371,28 @@ def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
             (tr / "data/rogue.json").write_text("{}")
         return _with_temp_repo(mut, verify_manifest)
 
+    def t23_tamper_t2_matter_peak_enclosure_rejected():
+        def mut(tr):
+            d = json.loads((tr / "data/results_t2.json").read_text())
+            d["matter_resonance_and_enhancement"]["exact_solar_enhancement_peak"]["R_Jm_over_Jvac_upper"] = "1.09550035542749951"
+            (tr / "data/results_t2.json").write_text(json.dumps(d))
+        return _with_temp_repo(mut, verify_physics_and_data)
+
+    def t24_tamper_t3_dune_same_oct_only_rejected():
+        def mut(tr):
+            d = json.loads((tr / "data/results_t3.json").read_text())
+            dune = next(c for c in d["eightfold_clones_minus0p35pi"] if c["experiment"] == "DUNE")
+            dune["wrong_MO_reactor_fixed_min_residual_both_octants"] = dune["wrong_MO_reactor_fixed_min_residual_same_oct"]
+            (tr / "data/results_t3.json").write_text(json.dumps(d))
+        return _with_temp_repo(mut, verify_physics_and_data)
+
+    def t25_tamper_t5_unprofiled_cpc_rejected():
+        def mut(tr):
+            d = json.loads((tr / "data/results_t5.json").read_text())
+            d["app24_poisson_rate_model"]["NO"]["delta_G2_CP_conserv_profiled_s23"] = 1.052493
+            (tr / "data/results_t5.json").write_text(json.dumps(d))
+        return _with_temp_repo(mut, verify_physics_and_data)
+
     tests = [
         ("T01_pmns_unitarity_rejects_perturbation", t01_pmns_unitarity_rejects_perturbation),
         ("T02_jarlskog_rephasing_rejects_unbalanced", t02_jarlskog_rephasing_rejects_unbalanced),
@@ -328,6 +416,9 @@ def run_tamper_tests(skip_manifest: bool) -> Tuple[int, int, List[Dict]]:
         ("T20_tamper_audit_inconsistency_rejected", t20_tamper_audit_hardcoded_fail_rejected),
         ("T21_manifest_byte_tamper_rejected", t21_manifest_byte_tamper_rejected),
         ("T22_manifest_extra_unlisted_file_rejected", t22_manifest_extra_unlisted_file_rejected),
+        ("T23_tamper_t2_matter_peak_enclosure_rejected", t23_tamper_t2_matter_peak_enclosure_rejected),
+        ("T24_tamper_t3_dune_same_oct_only_rejected", t24_tamper_t3_dune_same_oct_only_rejected),
+        ("T25_tamper_t5_unprofiled_cpc_rejected", t25_tamper_t5_unprofiled_cpc_rejected),
     ]
     details = []
     passed = 0

@@ -12,7 +12,7 @@ This repository therefore contributes a strictly scoped **partial result**: five
 
 - `proof.md`: Full derivations, exact theorems, certified numerical tables, primary-source discrepancies caught, and explicit limitations.
 - `log.md`: Chronological research, bug-catch, and verification log.
-- `verify.sh`: End-to-end verification entry point (refuses `python3 -O` and `PYTHONOPTIMIZE`, validates SHA-256 `manifest.json`, zero-warning C++17 cross-check, `PYC_COUNT=0`, and `22/22` adversarial math/code + manifest tamper tests).
+- `verify.sh`: End-to-end verification entry point (refuses `python3 -O` and `PYTHONOPTIMIZE`, validates SHA-256 `manifest.json`, zero-warning C++17 cross-check, `PYC_COUNT=0`, and `25/25` adversarial math/code + manifest tamper tests).
 - `manifest.json`: SHA-256 hashes (`pc-manifest/1`) of all tracked deliverable files.
 - `trace/events.jsonl`: Redacted `pc-trace/1` provenance log.
 - `data/results_t1.json` – `data/results_t5.json`, `data/literature_audit.json`: Reproducible outputs.
@@ -23,14 +23,14 @@ This repository therefore contributes a strictly scoped **partial result**: five
   - `prove_theorem_2.py`: Certified global bound $|J_{\mathrm{CP}}|\le 1/(6\sqrt{3})$, 80-dps Arb empirical $J_{\mathrm{CP}}^{\max}$ enclosures (NuFIT 6.0, T2K+NOvA 2025, JUNO 59.1d `arXiv:2511.14593`, JUNO+NuFIT 6.1 `arXiv:2601.09791`), `2510.19888` reactor-prior typo audit, MSW resonance energies, max $|J_m/J_{\mathrm{vac}}|$, and Harrison–Scott threefold maximal mixing verification.
   - `prove_theorem_3.py`: Exact 3-flavor eightfold clone root-finding (`hep-ph/0112119`), biprobability ellipse geometry (`hep-ph/0108085`), broadband/multi-baseline degeneracy breaking, and magic baseline proof.
   - `prove_theorem_4.py`: Complex NSI reconciliation (`arXiv:2008.01110`) with C++17 cross-check, exact non-unitary mimicry & zero-distance theorem (`arXiv:1503.08879`, `arXiv:1604.05690`), and Fisher/Cramér–Rao $\delta_{\mathrm{CP}}$ variance inflation bounds.
-  - `prove_theorem_5.py`: Exact $\chi^2$ audit of all 19 rows in NuFIT 6.0 `tab:PG24`, Poisson deviance fit to `tab:app24` using `eq:Nnu`/`eq:Nan`, and public-summary-calibrated DUNE/Hyper-K/JUNO sensitivity curves.
+  - `prove_theorem_5.py`: Exact $\chi^2$ audit of all 19 rows in NuFIT 6.0 `tab:PG24`, approximate rate-only Poisson deviance fit to `tab:app24` using `eq:Nnu`/`eq:Nan` (both $\sin\delta$-equivalent phases, profiled $s_{23}^2$ under CP conservation, no uncalibrated $\sigma$ claims), and public-summary-calibrated DUNE/Hyper-K/JUNO sensitivity curves.
   - `audit_literature.py`: Live `checked_by_calculation` vs `manual_reading_only` primary-source audit (zero hardcoded pass booleans).
-  - `check_all.py`: Master verifier and 22-test adversarial math/code + manifest tamper suite.
+  - `check_all.py`: Master verifier and 25-test adversarial math/code + manifest tamper suite.
 
 ## Quick Verification
 
 ```bash
-bash verify.sh            # verifies saved outputs, manifest SHA-256, C++17, hygiene, and 22/22 tamper tests
+bash verify.sh            # verifies saved outputs, manifest SHA-256, C++17, hygiene, and 25/25 tamper tests
 bash verify.sh --recompute --skip-manifest   # recomputes T1-T5 and audit from scratch first
 ```
 

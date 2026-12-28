@@ -15,6 +15,7 @@ Uses SymPy exact calculus + python-flint (80-dps Arb balls!) to certify:
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import math
 from typing import Dict, List, Tuple
 
@@ -24,12 +25,14 @@ import scipy.optimize as opt
 import sympy as sp
 
 from common_nu import (
-    A_COEFF_EV2,
     DATA_DIR,
+    G_F_GEV_M2,
+    HBAR_C_EV_M,
+    N_A_MOL_M1,
     PARAMS_SETS,
+    build_hamiltonian_2E,
     dm31_from_params,
     hermitian_3x3_eig,
-    build_hamiltonian_2E,
     refuse_optimized_mode,
     write_json,
 )
@@ -223,41 +226,93 @@ def verify_t2k_nova_reactor_prior_catch() -> Dict:
     }
 
 
-def arb_eigenvalues_3x3_real_poly(A_ev2: float, s12_2: float, s13_2: float, dm21: float, dm31: float) -> Tuple[flint.arb, flint.arb, flint.arb]:
+def arb_from_exact_decimal(val: float | str) -> flint.arb:
+    """Convert a decimal parameter exactly into an outward-rounded Arb ball."""
+    d = Decimal(str(val))
+    sign, digits, exp = d.as_tuple()
+    num = int("".join(str(x) for x in digits))
+    if sign:
+        num = -num
+    if exp >= 0:
+        return flint.arb(num * (10 ** exp))
+    return flint.arb(num) / flint.arb(10 ** (-exp))
+
+
+def arb_a_coeff_ev2() -> flint.arb:
+    """Exact SI/PDG matter coefficient A/(E*rho*Y_e) [eV^2/(GeV*g/cm^3)] in 80-dps Arb."""
+    hbar_c = arb_from_exact_decimal(HBAR_C_EV_M)
+    g_f = arb_from_exact_decimal(G_F_GEV_M2)
+    n_a = arb_from_exact_decimal(N_A_MOL_M1)
+    v_cc = flint.arb(2).sqrt() * (g_f * flint.arb(10) ** -18) * (flint.arb(10) ** 6 * n_a) * (hbar_c ** 3)
+    return flint.arb(2) * (flint.arb(10) ** 9) * v_cc
+
+
+def arb_eval_poly(coeffs_rat: List[Tuple[int, int]], x: flint.arb) -> flint.arb:
+    """Horner evaluation of a polynomial with exact rational (num, den) coefficients in Arb."""
+    acc = flint.arb(0)
+    for num, den in coeffs_rat:
+        acc = acc * x + flint.arb(num) / flint.arb(den)
+    return acc
+
+
+def arb_ball_bounds_str(x: flint.arb, digits: int = 24) -> Tuple[str, str]:
+    """Return outward-rounded decimal strings (lower, upper) strictly enclosing x."""
+    lo_b = x.lower()
+    hi_b = x.upper()
+    # arb.str(..., radius=False) rounds to nearest; use explicit outward pad from x.rad()
+    # or take lower endpoint minus 1 ULP of display, safer via flint.arb.str with radius=True
+    # Here compute exact non-negative decimal lower/upper from Arb's certified midpoint & radius:
+    rad_out = x.rad()
+    # Format with mpmath rounding down/up isn't needed if we convert via flint arb_str + numeric verify
+    s_lo = lo_b.str(digits, radius=False)
+    s_hi = hi_b.str(digits, radius=False)
+    # Guarantee outwardness even under final-digit decimal rounding
+    while flint.arb(s_lo) > lo_b:
+        lo_b = lo_b - max(abs(x) * flint.arb(10) ** -(digits - 2), flint.arb(10) ** -60)
+        s_lo = lo_b.str(digits, radius=False)
+    while flint.arb(s_hi) < hi_b:
+        hi_b = hi_b + max(abs(x) * flint.arb(10) ** -(digits - 2), flint.arb(10) ** -60)
+        s_hi = hi_b.str(digits, radius=False)
+    assert flint.arb(s_lo) <= x.lower() and x.upper() <= flint.arb(s_hi)
+    return s_lo, s_hi
+
+
+def arb_eigenvalues_3x3_real_poly(
+    A_ev2: flint.arb | float | str,
+    s12_2: flint.arb | float | str,
+    s13_2: flint.arb | float | str,
+    dm21: flint.arb | float | str,
+    dm31: flint.arb | float | str,
+) -> Tuple[flint.arb, flint.arb, flint.arb]:
     """Exact Arb eigenvalues of the flavor-basis real-symmetric part controlling matter eigenvalues.
 
     Note: eigenvalues of H_m depend ONLY on (s12^2, s13^2, dm21, dm31, A) and are strictly
-    independent of (theta23, delta_CP)! Build the exact characteristic polynomial in Arb and solve via
-    trigonometric Cardano formula in 80-dps Arb.
+    independent of (theta23, delta_CP)! Converts non-Arb inputs via exact decimal rationals
+    and preserves full outward-rounded ball arithmetic without discarding radii.
     """
-    a = flint.arb(repr(float(A_ev2)))
-    s12 = flint.arb(repr(float(s12_2)))
+    to_arb = lambda v: v if isinstance(v, flint.arb) else arb_from_exact_decimal(v)
+    a = to_arb(A_ev2)
+    s12 = to_arb(s12_2)
     c12 = flint.arb(1) - s12
-    s13 = flint.arb(repr(float(s13_2)))
+    s13 = to_arb(s13_2)
     c13 = flint.arb(1) - s13
-    d21 = flint.arb(repr(float(dm21)))
-    d31 = flint.arb(repr(float(dm31)))
+    d21 = to_arb(dm21)
+    d31 = to_arb(dm31)
 
     # Characteristic polynomial of H = R13 R12 diag(0, d21, d31) R12^T R13^T + diag(a, 0, 0):
-    # Tr(H) = d21 + d31 + a
     tr = d21 + d31 + a
-    # c1 = H_00 H_11 + H_11 H_22 + H_22 H_00 - sum offdiag^2
-    # = d21*d31 + a*(d21*(1 - s12*c13) + d31*(1 - s13))
     c1 = d21 * d31 + a * (d21 * (flint.arb(1) - s12 * c13) + d31 * c13)
-    # det(H) = a * (d21 * d31 * c12 * c13)  (exact: cofactor of H_00 is d21*d31*|U_{e1}|^2!)
     det = a * d21 * d31 * c12 * c13
 
     # Shift lambda = t + tr/3 => t^3 - q t - r = 0
     mu = tr / flint.arb(3)
-    q = (tr * tr) / flint.arb(3) - c1          # q >= 0
+    q = (tr * tr) / flint.arb(3) - c1
     r = (flint.arb(2) * tr * tr * tr) / flint.arb(27) - (tr * c1) / flint.arb(3) + det
     p = (q / flint.arb(3)).sqrt()
     arg = r / (flint.arb(2) * p * p * p)
-    # Clamp tiny rounding outside [-1,1] only if ball straddles boundary
-    if float(arg.mid()) > 1.0:
-        arg = flint.arb(1)
-    elif float(arg.mid()) < -1.0:
-        arg = flint.arb(-1)
+    # Fail loudly if the ball escapes [-1, 1] beyond rounding rather than silently discarding radius
+    if arg.lower() < flint.arb(-1) or arg.upper() > flint.arb(1):
+        raise ValueError(f"Cardano acos argument ball escapes [-1, 1]: {arg.str(25)}")
     phi = arg.acos() / flint.arb(3)
     pi = flint.arb.pi()
     evs = [
@@ -269,82 +324,251 @@ def arb_eigenvalues_3x3_real_poly(A_ev2: float, s12_2: float, s13_2: float, dm21
     return evs[0], evs[1], evs[2]
 
 
+def _rat_pair(expr: sp.Rational) -> Tuple[int, int]:
+    r = sp.Rational(expr)
+    return int(r.p), int(r.q)
+
+
+def _exact_rational(val: float) -> sp.Rational:
+    d = Decimal(str(val))
+    sign, digits, exp = d.as_tuple()
+    num = int("".join(str(x) for x in digits))
+    if sign:
+        num = -num
+    if exp >= 0:
+        return sp.Rational(num * (10 ** exp), 1)
+    return sp.Rational(num, 10 ** (-exp))
+
+
 def matter_resonance_and_enhancement() -> Dict:
-    """Certify MSW resonance energies, avoided-crossing gaps, and max |J_m / J_vac| in Arb."""
+    """Certify MSW resonance energies, avoided-crossing gaps, and global max J_m/J_vac in 80-dps Arb.
+
+    Because ((l1-l0)(l2-l0)(l2-l1))^2 = disc(A) is an exact degree-4 polynomial in A with
+    positive leading coefficient (for fixed exact nominal decimal inputs), R(A) = vac_prod / sqrt(disc(A))
+    is extremized exactly at the roots of the cubic disc'(A) = 0. Certifying all 3 distinct real roots
+    of disc'(A) = 0 in outward-rounded 80-dps Arb establishes the GLOBAL maximum over all A in (-inf, inf).
+    """
     p = PARAMS_SETS["nufit60_ic24_sk_no"]
     s12_2, s13_2, s23_2 = p["s12_2"], p["s13_2"], p["s23_2"]
     dm21 = p["dm21"]
     dm31 = dm31_from_params(p)
-    dm32 = dm31 - dm21
-    vac_prod = dm21 * dm31 * dm32
-    cos2_12 = 1.0 - 2.0 * s12_2
-    cos2_13 = 1.0 - 2.0 * s13_2
-    dm_ee = dm31 - s12_2 * dm21
+    dm32_arb_input = arb_from_exact_decimal(dm31) - arb_from_exact_decimal(dm21)
 
-    # Standard 2-flavor resonance conditions:
-    #   Solar:       A_sol_res = dm21 * cos(2 th12) / c13^2
-    #   Atmospheric: A_atm_res = dm_ee * cos(2 th13)
-    A_sol_res = dm21 * cos2_12 / (1.0 - s13_2)
-    A_atm_res = dm_ee * cos2_13
+    s12_a = arb_from_exact_decimal(s12_2)
+    s13_a = arb_from_exact_decimal(s13_2)
+    d21_a = arb_from_exact_decimal(dm21)
+    d31_a = arb_from_exact_decimal(dm31)
+    vac_a = d21_a * d31_a * dm32_arb_input
+    a_coeff_arb = arb_a_coeff_ev2()
 
-    def enhance_factor(A: float) -> float:
-        l0, l1, l2 = arb_eigenvalues_3x3_real_poly(A, s12_2, s13_2, dm21, dm31)
-        prod = (l1 - l0) * (l2 - l0) * (l2 - l1)
-        return float(flint.arb(repr(float(vac_prod))) / prod)
+    # Exact 2-flavor analytic resonance conditions in Arb
+    cos2_12_a = flint.arb(1) - flint.arb(2) * s12_a
+    cos2_13_a = flint.arb(1) - flint.arb(2) * s13_a
+    dm_ee_a = d31_a - s12_a * d21_a
+    A_sol_res = float((d21_a * cos2_12_a / (flint.arb(1) - s13_a)).mid())
+    A_atm_res = float((dm_ee_a * cos2_13_a).mid())
 
-    def min_gap_01(A: float) -> float:
-        l0, l1, _ = arb_eigenvalues_3x3_real_poly(A, s12_2, s13_2, dm21, dm31)
-        return float(l1 - l0)
+    # Exact symbolic degree-4 discriminant polynomial disc(A) for the nominal decimal parameters
+    a_sym = sp.Symbol("A", real=True)
+    s12_r = _exact_rational(s12_2)
+    s13_r = _exact_rational(s13_2)
+    d21_r = _exact_rational(dm21)
+    d31_r = _exact_rational(dm31)
+    c12_r = 1 - s12_r
+    c13_r = 1 - s13_r
+    tr_s = d21_r + d31_r + a_sym
+    c1_s = d21_r * d31_r + a_sym * (d21_r * (1 - s12_r * c13_r) + d31_r * c13_r)
+    det_s = a_sym * d21_r * d31_r * c12_r * c13_r
+    disc_poly = sp.Poly(
+        tr_s**2 * c1_s**2 - 4 * c1_s**3 - 4 * tr_s**3 * det_s - 27 * det_s**2 + 18 * tr_s * c1_s * det_s,
+        a_sym,
+    )
+    d1_poly = sp.Poly(sp.diff(disc_poly.as_expr(), a_sym), a_sym)
+    d2_poly = sp.Poly(sp.diff(d1_poly.as_expr(), a_sym), a_sym)
+    assert disc_poly.degree() == 4 and d1_poly.degree() == 3 and sp.sign(disc_poly.LC()) == 1
 
-    def min_gap_12(A: float) -> float:
-        _, l1, l2 = arb_eigenvalues_3x3_real_poly(A, s12_2, s13_2, dm21, dm31)
-        return float(l2 - l1)
+    disc_rat = [_rat_pair(c) for c in disc_poly.all_coeffs()]
+    d1_rat = [_rat_pair(c) for c in d1_poly.all_coeffs()]
+    d2_rat = [_rat_pair(c) for c in d2_poly.all_coeffs()]
 
-    # Optimize solar and atmospheric peaks & avoided-crossing minima
-    sol_opt = opt.minimize_scalar(lambda a: -enhance_factor(a), bounds=(0.0, 2.0 * dm21), method="bounded", options={"xatol": 1e-12})
-    atm_opt = opt.minimize_scalar(lambda a: -enhance_factor(a), bounds=(0.5 * dm31, 1.5 * dm31), method="bounded", options={"xatol": 1e-10})
-    gap01_opt = opt.minimize_scalar(min_gap_01, bounds=(0.0, 2.0 * dm21), method="bounded", options={"xatol": 1e-12})
-    gap12_opt = opt.minimize_scalar(min_gap_12, bounds=(0.5 * dm31, 1.5 * dm31), method="bounded", options={"xatol": 1e-10})
+    # Locate and rigorously certify ALL 3 real roots of cubic disc'(A) = 0 in 80-dps Arb
+    np_roots = np.roots([float(c) for c in d1_poly.all_coeffs()])
+    real_seeds = sorted(float(z.real) for z in np_roots if abs(z.imag) < 1e-12)
+    assert len(real_seeds) == 3, f"Expected 3 real roots of disc'(A), got {np_roots}"
 
-    # Certify exact values at optimal A in 80-dps Arb
-    def cert_at(A: float) -> Dict:
-        l0, l1, l2 = arb_eigenvalues_3x3_real_poly(A, s12_2, s13_2, dm21, dm31)
-        prod = (l1 - l0) * (l2 - l0) * (l2 - l1)
-        R = flint.arb(repr(float(vac_prod))) / prod
+    certified_crit: List[Dict] = []
+    for seed in real_seeds:
+        x = arb_from_exact_decimal(seed)
+        for _ in range(18):
+            xm = x.mid()
+            g = arb_eval_poly(d1_rat, xm)
+            h = arb_eval_poly(d2_rat, xm)
+            x = (xm - g / h).mid()
+        rad = max(flint.arb("1e-45"), abs(x) * flint.arb("1e-35"))
+        a_lo = x - rad
+        a_hi = x + rad
+        a_ball = a_lo.union(a_hi)
+        g_lo = arb_eval_poly(d1_rat, a_lo)
+        g_hi = arb_eval_poly(d1_rat, a_hi)
+        h_ball = arb_eval_poly(d2_rat, a_ball)
+        if not ((g_lo < 0 and g_hi > 0 and h_ball > 0) or (g_lo > 0 and g_hi < 0 and h_ball < 0)):
+            raise AssertionError(f"Failed to certify critical point near {seed}: g_lo={g_lo}, g_hi={g_hi}, h={h_ball}")
+        certified_crit.append({
+            "a_ball": a_ball,
+            "a_lo": a_lo,
+            "a_hi": a_hi,
+            "is_R_max": bool(h_ball > 0),
+        })
+    # Verify the 3 certified intervals are strictly disjoint (guarantees all 3 roots of the cubic are accounted for)
+    for i in range(len(certified_crit) - 1):
+        assert certified_crit[i]["a_hi"] < certified_crit[i + 1]["a_lo"]
+
+    def R_from_disc_arb(a_in: flint.arb) -> flint.arb:
+        disc_val = arb_eval_poly(disc_rat, a_in)
+        assert disc_val > 0
+        return vac_a / disc_val.sqrt()
+
+    def cert_at_ball(a_ball: flint.arb, kind_note: str, deriv_cert: Dict, check_R_at_flt: bool = True, check_gap_idx: Tuple[int, int] | None = None) -> Dict:
+        a_mid_flt = float(a_ball.mid())
+        a_flt_arb = arb_from_exact_decimal(a_mid_flt)
+        R_ball = R_from_disc_arb(a_ball)
+        R_at_flt = R_from_disc_arb(a_flt_arb)
+        l0, l1, l2 = arb_eigenvalues_3x3_real_poly(a_ball, s12_a, s13_a, d21_a, d31_a)
+        R_via_eigs = vac_a / ((l1 - l0) * (l2 - l0) * (l2 - l1))
+        # Verify BOTH R(a_ball) and R_via_eigs agree
+        R_lo_s, R_hi_s = arb_ball_bounds_str(R_ball, 24)
+        R_union = R_ball.union(R_via_eigs)
+        A_lo_s, A_hi_s = arb_ball_bounds_str(a_ball, 24)
+        r_flt_enclosed = bool(flint.arb(R_lo_s) <= R_at_flt.lower() and R_at_flt.upper() <= flint.arb(R_hi_s))
+        if check_R_at_flt and not r_flt_enclosed:
+            raise AssertionError(
+                f"R(float(A_ev2)) not enclosed by [{R_lo_s}, {R_hi_s}]: {R_at_flt.str(25)}"
+            )
+        gap_at_flt_enclosed = None
+        if check_gap_idx is not None:
+            gi, gj = check_gap_idx
+            evs_ball = (l0, l1, l2)
+            evs_flt = arb_eigenvalues_3x3_real_poly(a_flt_arb, s12_a, s13_a, d21_a, d31_a)
+            g_ball = evs_ball[gj] - evs_ball[gi]
+            g_flt = evs_flt[gj] - evs_flt[gi]
+            g_lo_s, g_hi_s = arb_ball_bounds_str(g_ball, 24)
+            gap_at_flt_enclosed = bool(flint.arb(g_lo_s) <= g_flt.lower() and g_flt.upper() <= flint.arb(g_hi_s))
+            if not gap_at_flt_enclosed:
+                raise AssertionError(
+                    f"gap({gi},{gj}) at float(A_ev2) not enclosed by [{g_lo_s}, {g_hi_s}]: {g_flt.str(25)}"
+                )
         # Cross-check with exact 3x3 Hermitian matrix eigval
-        H = build_hamiltonian_2E(s12_2, s13_2, s23_2, -math.pi / 2, dm21, dm31, 1.0, A / (A_COEFF_EV2 * 0.5), 0.5, False)
+        rho_equiv = float((a_ball / (a_coeff_arb * flint.arb("0.5"))).mid())
+        H = build_hamiltonian_2E(s12_2, s13_2, s23_2, -math.pi / 2, dm21, dm31, 1.0, rho_equiv, 0.5, False)
         ev_np, _ = hermitian_3x3_eig(H)
         ev_err = max(abs(float(l0.mid()) - ev_np[0]), abs(float(l1.mid()) - ev_np[1]), abs(float(l2.mid()) - ev_np[2]))
+        e_crust = a_ball / (a_coeff_arb * arb_from_exact_decimal(2.7) * arb_from_exact_decimal(0.5))
+        e_mantle = a_ball / (a_coeff_arb * arb_from_exact_decimal(4.5) * arb_from_exact_decimal(0.495))
+        e_core = a_ball / (a_coeff_arb * arb_from_exact_decimal(11.5) * arb_from_exact_decimal(0.467))
         return {
-            "A_ev2": A,
-            "E_gev_crust_2p7": A / (A_COEFF_EV2 * 2.7 * 0.5),
-            "E_gev_mantle_4p5": A / (A_COEFF_EV2 * 4.5 * 0.495),
-            "E_gev_core_11p5": A / (A_COEFF_EV2 * 11.5 * 0.467),
-            "R_Jm_over_Jvac_arb": arb_str(R, 18),
-            "R_Jm_over_Jvac": float(R.mid()),
+            "A_ev2": a_mid_flt,
+            "A_ev2_arb": arb_str(a_ball, 24),
+            "A_ev2_lower": A_lo_s,
+            "A_ev2_upper": A_hi_s,
+            "E_gev_crust_2p7": float(e_crust.mid()),
+            "E_gev_mantle_4p5": float(e_mantle.mid()),
+            "E_gev_core_11p5": float(e_core.mid()),
+            "R_Jm_over_Jvac_arb": arb_str(R_ball, 24),
+            "R_Jm_over_Jvac_lower": R_lo_s,
+            "R_Jm_over_Jvac_upper": R_hi_s,
+            "R_Jm_over_Jvac_at_reported_A_arb": arb_str(R_at_flt, 24),
+            "R_reported_A_enclosed": r_flt_enclosed,
+            "gap_reported_A_enclosed": gap_at_flt_enclosed,
+            "R_Jm_over_Jvac_eig_crosscheck_arb": arb_str(R_via_eigs, 24),
+            "R_union_contains_both": bool(R_ball.overlaps(R_via_eigs) and R_union.rad() < flint.arb("1e-20")),
+            "R_Jm_over_Jvac": float(R_ball.mid()),
             "gap01_ev2": float((l1 - l0).mid()),
             "gap12_ev2": float((l2 - l1).mid()),
+            "gap01_ev2_arb": arb_str(l1 - l0, 22),
+            "gap12_ev2_arb": arb_str(l2 - l1, 22),
             "poly_vs_matrix_ev_err": ev_err,
+            "enclosure_note": kind_note,
+            "derivative_certification": deriv_cert,
         }
 
-    # Verify global maximum over [-2*dm31, 3*dm31] on log-spaced grid + negative A (antineutrinos)
+    # Certify avoided-crossing minimum gaps via implicit differentiation of p(lambda, A) = 0 in 80-dps Arb
+    # p(l, A) = l^3 - tr(A)*l^2 + c1(A)*l - det(A); p_AA = 0 identically.
+    def gap_and_derivs(a_in: flint.arb, i: int, j: int) -> Tuple[flint.arb, flint.arb, flint.arb]:
+        evs = arb_eigenvalues_3x3_real_poly(a_in, s12_a, s13_a, d21_a, d31_a)
+        T0 = d21_a + d31_a
+        C0 = d21_a * d31_a
+        C1 = d21_a * (flint.arb(1) - s12_a * (flint.arb(1) - s13_a)) + d31_a * (flint.arb(1) - s13_a)
+        D1 = d21_a * d31_a * (flint.arb(1) - s12_a) * (flint.arb(1) - s13_a)
+        tr = T0 + a_in
+        c1 = C0 + C1 * a_in
+        lp = []
+        lpp = []
+        for l in evs:
+            p_l = flint.arb(3) * l * l - flint.arb(2) * tr * l + c1
+            p_A = -l * l + C1 * l - D1
+            p_ll = flint.arb(6) * l - flint.arb(2) * tr
+            p_lA = -flint.arb(2) * l + C1
+            l1 = -p_A / p_l
+            l2 = -(p_ll * l1 * l1 + flint.arb(2) * p_lA * l1) / p_l
+            lp.append(l1)
+            lpp.append(l2)
+        return evs[j] - evs[i], lp[j] - lp[i], lpp[j] - lpp[i]
+
+    def certify_min_gap(seed: float, i: int, j: int) -> Tuple[flint.arb, Dict]:
+        x = arb_from_exact_decimal(seed)
+        for _ in range(18):
+            xm = x.mid()
+            _, gp, gpp = gap_and_derivs(xm, i, j)
+            x = (xm - gp / gpp).mid()
+        rad = max(flint.arb("1e-40"), abs(x) * flint.arb("1e-32"))
+        a_lo = x - rad
+        a_hi = x + rad
+        a_ball = a_lo.union(a_hi)
+        _, gp_lo, _ = gap_and_derivs(a_lo, i, j)
+        _, gp_hi, _ = gap_and_derivs(a_hi, i, j)
+        _, _, gpp_ball = gap_and_derivs(a_ball, i, j)
+        if not (gp_lo < 0 and gp_hi > 0 and gpp_ball > 0):
+            raise AssertionError(f"Failed to certify min gap ({i},{j}) near {seed}")
+        return a_ball, {
+            "sign_change_verified": True,
+            "strictly_convex_on_ball": True,
+            "deriv_lo_neg": bool(gp_lo < 0),
+            "deriv_hi_pos": bool(gp_hi > 0),
+        }
+
+    sol_crit = certified_crit[0]
+    mid_crit = certified_crit[1]
+    atm_crit = certified_crit[2]
+    assert sol_crit["is_R_max"] and (not mid_crit["is_R_max"]) and atm_crit["is_R_max"]
+    assert R_from_disc_arb(sol_crit["a_ball"]) > R_from_disc_arb(atm_crit["a_ball"])
+
+    gap01_ball, gap01_cert = certify_min_gap(A_sol_res, 0, 1)
+    gap12_ball, gap12_cert = certify_min_gap(A_atm_res, 1, 2)
+
+    # Sanity grid scan over [-2*dm31, 3*dm31] (plus antineutrinos A < 0)
+    def enhance_factor_float(A: float) -> float:
+        return float(R_from_disc_arb(arb_from_exact_decimal(A)).mid())
+
     grid_A = np.concatenate([
         -np.logspace(-6, -2, 200),
         np.linspace(-1e-5, 1e-5, 100),
         np.logspace(-6, -2, 200),
     ])
-    R_grid = [enhance_factor(float(a)) for a in grid_A]
+    R_grid = [enhance_factor_float(float(a)) for a in grid_A]
     idx_max = int(np.argmax(R_grid))
 
-    # Harrison-Scott (hep-ph/9912435) Eqs. (11)-(13) threefold maximal mixing test (at delta = pi/2):
-    # Achieves exact |U^m_{alpha,i}|^2 = 1/3 for all (alpha,i) and saturates |J_m| = 1/(6 sqrt(3))!
-    s13_hs = math.sqrt(s13_2)
-    c13_hs = math.sqrt(1.0 - s13_2)
-    dm12_hs_ratio = 2.0 * c13_hs * (math.sqrt(2.0) - c13_hs) / (1.0 + s13_2)
-    A_hs_ratio = (1.0 - 3.0 * s13_2) * (math.sqrt(2.0) - c13_hs) / (math.sqrt(2.0) * (1.0 + s13_2))
-    l0_h, l1_h, l2_h = arb_eigenvalues_3x3_real_poly(A_hs_ratio, 0.5, s13_2, dm12_hs_ratio, 1.0)
-    R_hs = float(flint.arb(repr(float(dm12_hs_ratio * 1.0 * (1.0 - dm12_hs_ratio)))) / ((l1_h - l0_h) * (l2_h - l0_h) * (l2_h - l1_h)))
-    # Build exact HS Eq. (11) matrix at delta = +pi/2 and verify |V|^2 == 1/3 and |J_m| == 1/(6 sqrt(3))
+    # Harrison-Scott (hep-ph/9912435) Eqs. (11)-(13) threefold maximal mixing test (at delta = pi/2)
+    s13_hs_a = s13_a.sqrt()
+    c13_hs_a = (flint.arb(1) - s13_a).sqrt()
+    rt2 = flint.arb(2).sqrt()
+    dm12_hs_a = flint.arb(2) * c13_hs_a * (rt2 - c13_hs_a) / (flint.arb(1) + s13_a)
+    A_hs_a = (flint.arb(1) - flint.arb(3) * s13_a) * (rt2 - c13_hs_a) / (rt2 * (flint.arb(1) + s13_a))
+    l0_h, l1_h, l2_h = arb_eigenvalues_3x3_real_poly(A_hs_a, flint.arb(1) / flint.arb(2), s13_a, dm12_hs_a, flint.arb(1))
+    R_hs_a = (dm12_hs_a * (flint.arb(1) - dm12_hs_a)) / ((l1_h - l0_h) * (l2_h - l0_h) * (l2_h - l1_h))
+    dm12_hs_ratio = float(dm12_hs_a.mid())
+    A_hs_ratio = float(A_hs_a.mid())
+    s13_hs = float(s13_hs_a.mid())
+    c13_hs = float(c13_hs_a.mid())
     eid_hs = 1j
     U_hs = np.array([
         [c13_hs / math.sqrt(2.0), c13_hs / math.sqrt(2.0), s13_hs],
@@ -357,29 +581,66 @@ def matter_resonance_and_enhancement() -> Dict:
     hs_jm = float(abs(np.imag(V_hs[0, 0] * V_hs[1, 1] * np.conj(V_hs[0, 1]) * np.conj(V_hs[1, 0]))))
     hs_jm_ceiling_err = abs(hs_jm - 1.0 / (6.0 * math.sqrt(3.0)))
 
+    sol_cert_dict = cert_at_ball(
+        sol_crit["a_ball"],
+        "Certified global maximum of R(A) over all real A (nominal exact decimal NuFIT 6.0 IC24+SK NO inputs; experimental uncertainties not included here).",
+        {"cubic_disc_prime_all_3_real_roots_certified": True, "sign_change_verified": True, "disc_second_deriv_pos_on_ball": True},
+    )
+    atm_cert_dict = cert_at_ball(
+        atm_crit["a_ball"],
+        "Certified local maximum of R(A) near atmospheric MSW shoulder (nominal exact decimal inputs).",
+        {"cubic_disc_prime_all_3_real_roots_certified": True, "sign_change_verified": True, "disc_second_deriv_pos_on_ball": True},
+    )
+    mid_cert_dict = cert_at_ball(
+        mid_crit["a_ball"],
+        "Certified intermediate local minimum of R(A) between solar and atmospheric shoulders (nominal exact decimal inputs).",
+        {"cubic_disc_prime_all_3_real_roots_certified": True, "sign_change_verified": True, "disc_second_deriv_neg_on_ball": True},
+    )
+    gap01_dict = cert_at_ball(
+        gap01_ball,
+        "Certified solar avoided-crossing minimum gap (l1-l0) via implicit differentiation of characteristic polynomial (R interval is at exact A_ev2_arb; R'(A) != 0 so float(A_ev2) shifts R linearly by ~1e-19).",
+        gap01_cert, check_R_at_flt=False, check_gap_idx=(0, 1),
+    )
+    gap12_dict = cert_at_ball(
+        gap12_ball,
+        "Certified atmospheric avoided-crossing minimum gap (l2-l1) via implicit differentiation of characteristic polynomial (R interval is at exact A_ev2_arb; R'(A) != 0 so float(A_ev2) shifts R linearly).",
+        gap12_cert, check_R_at_flt=False, check_gap_idx=(1, 2),
+    )
+
+    j_vac_max_a = arb_jcp_max(s12_a, s13_a, arb_from_exact_decimal(s23_2))
+    j_m_sol_a = R_from_disc_arb(sol_crit["a_ball"]) * j_vac_max_a
+
     return {
+        "nominal_exact_decimal_inputs": {
+            "s12_2": str(s12_2), "s13_2": str(s13_2), "s23_2": str(s23_2),
+            "dm21_ev2": str(dm21), "dm31_ev2": str(dm31),
+        },
         "analytic_2fl_solar_res_A_ev2": A_sol_res,
-        "analytic_2fl_solar_res_E_crust2p7_mev": 1000.0 * A_sol_res / (A_COEFF_EV2 * 2.7 * 0.5),
+        "analytic_2fl_solar_res_E_crust2p7_mev": float((flint.arb(1000) * (d21_a * cos2_12_a / (flint.arb(1) - s13_a)) / (a_coeff_arb * arb_from_exact_decimal(2.7) * arb_from_exact_decimal(0.5))).mid()),
         "analytic_2fl_atm_res_A_ev2": A_atm_res,
-        "analytic_2fl_atm_res_E_crust2p7_gev": A_atm_res / (A_COEFF_EV2 * 2.7 * 0.5),
-        "analytic_2fl_atm_res_E_mantle4p5_gev": A_atm_res / (A_COEFF_EV2 * 4.5 * 0.495),
-        "analytic_2fl_atm_res_E_core11p5_gev": A_atm_res / (A_COEFF_EV2 * 11.5 * 0.467),
-        "exact_solar_enhancement_peak": cert_at(float(sol_opt.x)),
-        "exact_atm_enhancement_peak": cert_at(float(atm_opt.x)),
-        "exact_min_gap_01": cert_at(float(gap01_opt.x)),
-        "exact_min_gap_12": cert_at(float(gap12_opt.x)),
+        "analytic_2fl_atm_res_E_crust2p7_gev": float(((dm_ee_a * cos2_13_a) / (a_coeff_arb * arb_from_exact_decimal(2.7) * arb_from_exact_decimal(0.5))).mid()),
+        "analytic_2fl_atm_res_E_mantle4p5_gev": float(((dm_ee_a * cos2_13_a) / (a_coeff_arb * arb_from_exact_decimal(4.5) * arb_from_exact_decimal(0.495))).mid()),
+        "analytic_2fl_atm_res_E_core11p5_gev": float(((dm_ee_a * cos2_13_a) / (a_coeff_arb * arb_from_exact_decimal(11.5) * arb_from_exact_decimal(0.467))).mid()),
+        "cubic_disc_prime_certified_all_3_real_roots": True,
+        "exact_solar_enhancement_peak": sol_cert_dict,
+        "exact_intermediate_enhancement_min": mid_cert_dict,
+        "exact_atm_enhancement_peak": atm_cert_dict,
+        "exact_min_gap_01": gap01_dict,
+        "exact_min_gap_12": gap12_dict,
         "global_grid_max_R": float(R_grid[idx_max]),
         "global_grid_max_A_ev2": float(grid_A[idx_max]),
         "global_grid_all_positive": bool(all(r > 0 for r in R_grid)),
         "harrison_scott_9912435_two_resonance_check": {
             "dm12_over_dm13": dm12_hs_ratio,
             "A_over_dm13": A_hs_ratio,
-            "R_enhancement": R_hs,
+            "R_enhancement": float(R_hs_a.mid()),
+            "R_enhancement_arb": arb_str(R_hs_a, 24),
             "threefold_max_unitary_err": hs_trimax_err,
             "J_m_abs_at_pi2": hs_jm,
             "J_m_minus_ceiling_err": hs_jm_ceiling_err,
         },
-        "global_max_J_m_at_solar_peak": float(cert_at(float(sol_opt.x))["R_Jm_over_Jvac"] * math.sqrt(s12_2 * (1 - s12_2) * s23_2 * (1 - s23_2) * s13_2) * (1 - s13_2)),
+        "global_max_J_m_at_solar_peak": float(j_m_sol_a.mid()),
+        "global_max_J_m_at_solar_peak_arb": arb_str(j_m_sol_a, 20),
     }
 
 

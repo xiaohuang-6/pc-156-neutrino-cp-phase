@@ -62,44 +62,57 @@ def find_clones_at_baseline(
         "flip_oct": (0.1, 0.5) if true_s23_2 >= 0.5 else (0.5, 0.9),
     }
 
-    s13_grid = np.linspace(0.005, 0.09, 22)
-    del_grid = np.linspace(-math.pi, math.pi, 36, endpoint=False)
+    s13_grid = np.linspace(0.001, 0.25, 80)
+    del_grid = np.linspace(-math.pi, math.pi, 144, endpoint=False)
     branches = []
 
     for ord_name, dm31_b in dm31_branches.items():
-        # Match disappearance constraint on sin^2(2 th23) for octant-clone seed
-        sin2_2th23_t = 4.0 * true_s23_2 * (1.0 - true_s23_2)
         for oct_name, (lo23, hi23) in oct_branches.items():
             if oct_name == "same_oct":
                 s23_b = true_s23_2
             else:
                 s23_b = 1.0 - true_s23_2
 
-            # Coarse grid scan to locate all distinct local minima of residual in (s13_2, delta)
-            vals = np.zeros((len(s13_grid), len(del_grid)))
+            # Dense grid evaluation of signed residuals (P - P_t, Pb - Pb_t) and squared norm
+            f1 = np.zeros((len(s13_grid), len(del_grid)))
+            f2 = np.zeros((len(s13_grid), len(del_grid)))
             for i, s13_c in enumerate(s13_grid):
                 for j, d_c in enumerate(del_grid):
                     p1, p2 = pmue_pair(float(s13_c), s23_b, float(d_c), dm31_b, true_s12_2, true_dm21, L_km, E_gev, rho)
-                    vals[i, j] = (p1 - P_t) ** 2 + (p2 - Pb_t) ** 2
+                    f1[i, j] = p1 - P_t
+                    f2[i, j] = p2 - Pb_t
+            vals = f1 * f1 + f2 * f2
 
-            # Find local minima (periodic in delta)
+            # Collect seeds from (a) all sign-change cells for BOTH components, (b) grid local minima,
+            # and (c) the generating point itself on the NO same-octant branch.
             seeds = []
+            nd = len(del_grid)
+            for i in range(len(s13_grid) - 1):
+                for j in range(nd):
+                    jp = (j + 1) % nd
+                    c1 = (f1[i, j], f1[i + 1, j], f1[i, jp], f1[i + 1, jp])
+                    c2 = (f2[i, j], f2[i + 1, j], f2[i, jp], f2[i + 1, jp])
+                    if min(c1) <= 0.0 <= max(c1) and min(c2) <= 0.0 <= max(c2):
+                        sm = 0.5 * (float(s13_grid[i]) + float(s13_grid[i + 1]))
+                        dm = float(del_grid[j]) + math.pi / nd
+                        seeds.append((sm, dm))
             for i in range(len(s13_grid)):
-                for j in range(len(del_grid)):
+                for j in range(nd):
                     v = vals[i, j]
-                    jm = (j - 1) % len(del_grid)
-                    jp = (j + 1) % len(del_grid)
+                    jm = (j - 1) % nd
+                    jp = (j + 1) % nd
                     is_min = v <= vals[i, jm] and v <= vals[i, jp]
                     if i > 0:
                         is_min = is_min and v <= vals[i - 1, j]
                     if i < len(s13_grid) - 1:
                         is_min = is_min and v <= vals[i + 1, j]
-                    if is_min and v < 5e-4:
-                        seeds.append((v, float(s13_grid[i]), float(del_grid[j])))
-            seeds.sort()
+                    if is_min and v < 1e-4:
+                        seeds.append((float(s13_grid[i]), float(del_grid[j])))
+            if ord_name == "NO" and oct_name == "same_oct":
+                seeds.append((true_s13_2, true_delta))
 
             found = []
-            for _, s0, d0 in seeds[:10]:
+            for s0, d0 in seeds:
                 def res(u):
                     s13_u, d_u = u[0], u[1]
                     if s13_u <= 1e-4 or s13_u >= 0.25:
@@ -107,20 +120,29 @@ def find_clones_at_baseline(
                     p1, p2 = pmue_pair(s13_u, s23_b, d_u, dm31_b, true_s12_2, true_dm21, L_km, E_gev, rho)
                     return [p1 - P_t, p2 - Pb_t]
 
-                sol = opt.least_squares(res, [s0, d0], bounds=([1e-4, -2.0 * math.pi], [0.25, 2.0 * math.pi]), xtol=1e-13, ftol=1e-14)
+                sol = opt.least_squares(
+                    res, [s0, d0],
+                    bounds=([1e-4, -2.0 * math.pi], [0.25, 2.0 * math.pi]),
+                    xtol=1e-14, ftol=1e-15, gtol=1e-15,
+                )
                 s_sol = float(sol.x[0])
                 d_sol = ((float(sol.x[1]) + math.pi) % (2.0 * math.pi)) - math.pi
                 err = math.hypot(sol.fun[0], sol.fun[1])
-                if err < 1e-8:
-                    # Deduplicate
+                if err < 1e-9:
                     dup = False
                     for prev in found:
                         dd = abs(((d_sol - prev["delta_rad"] + math.pi) % (2.0 * math.pi)) - math.pi)
-                        if abs(s_sol - prev["s13_2"]) < 1e-4 and dd < 1e-3:
+                        if abs(s_sol - prev["s13_2"]) < 1e-5 and dd < 1e-4:
                             dup = True
                             break
                     if not dup:
-                        is_true = (ord_name == "NO" and oct_name == "same_oct" and abs(s_sol - true_s13_2) < 1e-4)
+                        dd_true = abs(((d_sol - true_delta + math.pi) % (2.0 * math.pi)) - math.pi)
+                        is_true = (
+                            ord_name == "NO"
+                            and oct_name == "same_oct"
+                            and abs(s_sol - true_s13_2) < 1e-4
+                            and dd_true < 1e-3
+                        )
                         found.append({
                             "ordering": ord_name,
                             "octant_branch": oct_name,
@@ -133,30 +155,55 @@ def find_clones_at_baseline(
                             "residual_l2": float(err),
                             "reactor_compatible_3sigma": abs(s_sol - true_s13_2) <= 0.0018,
                         })
-            # Also record reactor-fixed best delta clone (minimum distance at fixed true_s13_2)
+            found.sort(key=lambda r: (r["s13_2"], r["delta_deg"]))
+            # Reactor-fixed best delta clone (minimum distance at fixed true_s13_2 over delta in [-pi, pi))
             def rf_obj(d_arr):
                 p1, p2 = pmue_pair(true_s13_2, s23_b, float(d_arr[0]), dm31_b, true_s12_2, true_dm21, L_km, E_gev, rho)
                 return (p1 - P_t) ** 2 + (p2 - Pb_t) ** 2
-            dg = np.linspace(-math.pi, math.pi, 72, endpoint=False)
+            dg = np.linspace(-math.pi, math.pi, 180, endpoint=False)
             best_d0 = float(dg[int(np.argmin([rf_obj([x]) for x in dg]))])
             rf_sol = opt.minimize(rf_obj, [best_d0], method="Nelder-Mead", options={"xatol": 1e-12, "fatol": 1e-24})
             branches.append({
                 "ordering": ord_name,
                 "octant_branch": oct_name,
                 "s23_2_fixed": s23_b,
-                "exact_free_s13_clones": found,
+                "exact_free_s13_solutions_found": found,
                 "reactor_fixed_min_residual": math.sqrt(float(rf_sol.fun)),
                 "reactor_fixed_best_delta_deg": math.degrees(((float(rf_sol.x[0]) + math.pi) % (2.0 * math.pi)) - math.pi),
             })
 
-    total_clones = sum(len(b["exact_free_s13_clones"]) for b in branches)
+    total_solutions = sum(len(b["exact_free_s13_solutions_found"]) for b in branches)
+    generating_found = any(
+        c["is_true_point"]
+        for b in branches
+        for c in b["exact_free_s13_solutions_found"]
+    )
+    non_generating_clones = sum(
+        1 for b in branches for c in b["exact_free_s13_solutions_found"] if not c["is_true_point"]
+    )
+    io_same = next(b for b in branches if b["ordering"] == "IO" and b["octant_branch"] == "same_oct")
+    io_flip = next(b for b in branches if b["ordering"] == "IO" and b["octant_branch"] == "flip_oct")
+    wrong_mo_best_branch = io_same if io_same["reactor_fixed_min_residual"] <= io_flip["reactor_fixed_min_residual"] else io_flip
     return {
         "experiment": name,
         "L_km": L_km, "E_gev": E_gev, "rho": rho,
         "true_P_mue": P_t, "true_Pb_mue": Pb_t,
         "true_s13_2": true_s13_2, "true_s23_2": true_s23_2,
         "true_delta_deg": math.degrees(true_delta),
-        "total_exact_clones_found": total_clones,
+        "search_domain": {
+            "s13_2_bounds": [1e-4, 0.25],
+            "delta_bounds_rad": [-math.pi, math.pi],
+            "grid_shape": [80, 144],
+            "s23_2_fixed_octants": [true_s23_2, 1.0 - true_s23_2],
+            "completeness_proved": False,
+        },
+        "generating_point_recovered": generating_found,
+        "distinct_non_generating_clones_found": non_generating_clones,
+        "total_solutions_found_incl_generating": total_solutions,
+        "wrong_MO_reactor_fixed_min_residual_same_oct": io_same["reactor_fixed_min_residual"],
+        "wrong_MO_reactor_fixed_min_residual_flip_oct": io_flip["reactor_fixed_min_residual"],
+        "wrong_MO_reactor_fixed_min_residual_both_octants": wrong_mo_best_branch["reactor_fixed_min_residual"],
+        "wrong_MO_reactor_fixed_best_octant": wrong_mo_best_branch["octant_branch"],
         "branches": branches,
     }
 
@@ -225,15 +272,20 @@ def broadband_and_multibaseline_breaking(
     test_ds = np.linspace(-math.pi, math.pi, 72, endpoint=False)
     out = {}
     for cname, pts in configs.items():
-        # Precompute IO probability vectors over test_ds
-        io_vecs = []
+        # Precompute IO probability vectors over test_ds for both octants (same_oct=s23_2, flip_oct=1-s23_2)
+        io_vecs_same = []
+        io_vecs_flip = []
         for d in test_ds:
-            vec = []
+            vs, vf = [], []
             for L, E, rho in pts:
                 p1, p2 = pmue_pair(s13_2, s23_2, float(d), dm31_io, s12_2, dm21, L, E, rho)
-                vec.extend([p1, p2])
-            io_vecs.append(vec)
-        io_arr = np.array(io_vecs)
+                vs.extend([p1, p2])
+                q1, q2 = pmue_pair(s13_2, 1.0 - s23_2, float(d), dm31_io, s12_2, dm21, L, E, rho)
+                vf.extend([q1, q2])
+            io_vecs_same.append(vs)
+            io_vecs_flip.append(vf)
+        io_arr_same = np.array(io_vecs_same)
+        io_arr_flip = np.array(io_vecs_flip)
 
         rows = []
         for dd in true_deltas_deg:
@@ -244,17 +296,27 @@ def broadband_and_multibaseline_breaking(
                 tvec.extend([p1, p2])
             tarr = np.array(tvec)
             # RMS residual per channel (for fair comparison across 1, 2, 3 energy points)
-            dists = np.sqrt(np.mean((io_arr - tarr) ** 2, axis=1))
-            idx = int(np.argmin(dists))
+            ds_same = np.sqrt(np.mean((io_arr_same - tarr) ** 2, axis=1))
+            ds_flip = np.sqrt(np.mean((io_arr_flip - tarr) ** 2, axis=1))
+            idx_s = int(np.argmin(ds_same))
+            idx_f = int(np.argmin(ds_flip))
+            best_same = float(ds_same[idx_s])
+            best_flip = float(ds_flip[idx_f])
             rows.append({
                 "true_delta_deg": dd,
-                "min_wrong_MO_rms_dP": float(dists[idx]),
-                "closest_fake_IO_delta_deg": math.degrees(float(test_ds[idx])),
+                "min_wrong_MO_rms_dP_same_oct": best_same,
+                "closest_fake_IO_delta_deg_same_oct": math.degrees(float(test_ds[idx_s])),
+                "min_wrong_MO_rms_dP_flip_oct": best_flip,
+                "closest_fake_IO_delta_deg_flip_oct": math.degrees(float(test_ds[idx_f])),
+                "min_wrong_MO_rms_dP_both_octants": min(best_same, best_flip),
+                "best_wrong_MO_octant": "same_oct" if best_same <= best_flip else "flip_oct",
             })
         out[cname] = {
             "rows": rows,
-            "worst_case_min_rms_dP": min(r["min_wrong_MO_rms_dP"] for r in rows),
-            "median_min_rms_dP": float(np.median([r["min_wrong_MO_rms_dP"] for r in rows])),
+            "worst_case_min_rms_dP_same_oct": min(r["min_wrong_MO_rms_dP_same_oct"] for r in rows),
+            "median_min_rms_dP_same_oct": float(np.median([r["min_wrong_MO_rms_dP_same_oct"] for r in rows])),
+            "worst_case_min_rms_dP_both_octants": min(r["min_wrong_MO_rms_dP_both_octants"] for r in rows),
+            "median_min_rms_dP_both_octants": float(np.median([r["min_wrong_MO_rms_dP_both_octants"] for r in rows])),
         }
     return out
 
@@ -345,7 +407,8 @@ def main() -> None:
         "magic_baseline": magic,
     }
     write_json(DATA_DIR / "results_t3.json", out)
-    print("T3 done: clones=" + str([(c["experiment"], c["total_exact_clones_found"]) for c in clones])
+    print("T3 done: solutions_found=" + str([(c["experiment"], c["total_solutions_found_incl_generating"], c["distinct_non_generating_clones_found"], c["generating_point_recovered"]) for c in clones])
+          + f", wrong_MO_both_oct={[(c['experiment'], round(c['wrong_MO_reactor_fixed_min_residual_both_octants'], 5), c['wrong_MO_reactor_fixed_best_octant']) for c in clones]}"
           + f", ellipses_overlap={[(e['experiment'], e['overlaps_in_biprob_plane'], round(e['min_NO_IO_distance'], 5)) for e in ellipses]}"
           + f", L_magic={magic['L_magic_exact_3fl_min_km_at_5GeV']:.1f} km (supp={magic['suppression_factor']:.1f}x)")
 

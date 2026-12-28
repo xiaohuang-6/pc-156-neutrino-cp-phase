@@ -4,9 +4,12 @@ Certifies:
   1. Exact chi2 parameter-goodness-of-fit (PG) audit of ALL 19 rows in NuFIT 6.0 Table tab:PG24
      (arXiv:2410.05380), recomputing exact p-values (scipy.stats.chi2.sf) and two-sided Gaussian
      sigma equivalents (norm.isf(p/2)) and flagging rounding discrepancies.
-  2. Exact Poisson deviance G^2 fit to NuFIT 6.0 Table tab:app24 appearance event counts
-     (T2K CCQE, CC1pi, nubar_e; NOvA nu_e, nubar_e) under NO vs IO, explicitly distinguishing
-     the simplified rate-only model from the published joint T2K+NOvA 2025 (arXiv:2510.19888)
+  2. Poisson deviance G^2 fit to NuFIT 6.0 Table tab:app24 appearance event counts
+     (T2K CCQE, CC1pi, nubar_e; NOvA nu_e, nubar_e) under NO vs IO using NuFIT 6.0's
+     approximate rate-only phenomenological model (eq:Nnu/eq:Nan), reporting both equivalent
+     sin(delta)-degenerate phases, refitting sin^2(theta_23) under CP conservation (both in
+     [0.42, 0.60] and unconstrained [0.01, 0.99]), and omitting uncalibrated Gaussian sigma
+     claims. Explicitly distinguished from the published joint T2K+NOvA 2025 (arXiv:2510.19888)
      posterior predictive p-values, HPD intervals, and Bayes factors.
   3. Public-summary-calibrated binned Poisson Asimov sensitivity curves for:
      - Hyper-K (calibrated to ALL 5 rows of arXiv:2505.15019 Table 2, 10 yr = 27e21 POT)
@@ -91,12 +94,22 @@ def audit_nufit60_pg_table() -> Dict:
 
 
 def poisson_rate_model_app24() -> Dict:
-    """Rate-only Poisson deviance fit to NuFIT 6.0 Table tab:app24 using exact eq:Nnu/eq:Nan.
+    """Approximate rate-only Poisson deviance fit to NuFIT 6.0 Table tab:app24 using eq:Nnu/eq:Nan.
 
-    From arXiv:2410.05380 Eqs. (eq:Nnu)-(eq:Nan):
+    From arXiv:2410.05380 Eqs. (eq:Nnu)-(eq:Nan) (approximate phenomenological appearance-rate
+    model, NOT exact 3-flavor evolution; no energy shape, fixed representative A, C', theta13,
+    dm2, and no systematic uncertainties or correlations):
         N_{nu_e}    ~ N_nu    * [2 s23^2 (1 + 2 o A) - C' sin(dCP) (1 + o A)]
         N_{nubar_e} ~ N_nubar * [2 s23^2 (1 - 2 o A) + C' sin(dCP) (1 - o A)]
     with A = 0.05 (T2K), A = 0.10 (NOvA), C' = 0.28, o = sgn(dm2_3l).
+
+    Because delta_CP enters solely through sin(delta_CP), every solution with |sin(delta_CP)| < 1
+    is exactly twofold degenerate: delta <-> -pi - delta (mod 2*pi). Both equivalent phases are
+    reported. Under CP conservation (sin(delta_CP) = 0; delta = 0 and pi are identical in this model),
+    s23^2 is explicitly refitted (profiled). Results are reported as raw deviance differences G^2
+    and Delta G^2 without converting to Gaussian sigma, because Wilks' theorem is not calibrated
+    for the fitted nuisance parameter s23^2 and the parameter boundaries sin(delta) in [-1, 1] and
+    s23^2 in [0.42, 0.60].
     """
     samples = [
         ("T2K_nue_CCQE",  "T2K",  0.05, False, 54.0,  102.0, 20.4),
@@ -107,59 +120,118 @@ def poisson_rate_model_app24() -> Dict:
     ]
     C_prime = 0.28
 
-    def deviance(subset: List[tuple], o_sign: float, s23_2: float, delta: float) -> float:
+    def deviance_sin(subset: List[tuple], o_sign: float, s23_2: float, sin_d: float) -> float:
         g2 = 0.0
-        for name, exp, A, anu, N_norm, n_obs, n_bck in subset:
+        for _, _, A, anu, N_norm, n_obs, n_bck in subset:
             sgn = -1.0 if anu else 1.0
-            factor = 2.0 * s23_2 * (1.0 + 2.0 * sgn * o_sign * A) - sgn * C_prime * math.sin(delta) * (1.0 + sgn * o_sign * A)
-            mu = N_norm * max(1e-6, factor) + n_bck
+            factor = 2.0 * s23_2 * (1.0 + 2.0 * sgn * o_sign * A) - sgn * C_prime * sin_d * (1.0 + sgn * o_sign * A)
+            mu = N_norm * max(1e-9, factor) + n_bck
             if n_obs > 0:
                 g2 += 2.0 * (mu - n_obs + n_obs * math.log(n_obs / mu))
             else:
                 g2 += 2.0 * mu
         return g2
 
-    def fit_subset(label: str, subset: List[tuple], o_sign: float) -> Dict:
-        ds = np.linspace(-math.pi, math.pi, 72, endpoint=False)
-        s23s = np.linspace(0.43, 0.59, 17)
-        best = (1e9, 0.0, 0.5)
-        for s23 in s23s:
-            for d in ds:
-                g = deviance(subset, o_sign, float(s23), float(d))
+    def equivalent_deltas_deg(sin_d: float) -> List[float]:
+        s = max(-1.0, min(1.0, sin_d))
+        if abs(s + 1.0) < 1e-9:
+            return [-90.0]
+        if abs(s - 1.0) < 1e-9:
+            return [90.0]
+        d1 = math.degrees(math.asin(s))
+        d2 = (-180.0 - d1) if d1 < 0.0 else (180.0 - d1)
+        return sorted([d1, d2])
+
+    def fit_subset(label: str, subset: List[tuple], o_sign: float, s23_bounds: Tuple[float, float]) -> Dict:
+        lo, hi = s23_bounds
+        sd_grid = np.linspace(-1.0, 1.0, 81)
+        s23_grid = np.linspace(lo, hi, 41)
+        best = (1e12, 0.5, 0.0)
+        for s23 in s23_grid:
+            for sd in sd_grid:
+                g = deviance_sin(subset, o_sign, float(s23), float(sd))
                 if g < best[0]:
-                    best = (g, float(d), float(s23))
-        res = opt.minimize(lambda x: deviance(subset, o_sign, float(x[1]), float(x[0])), [best[1], best[2]], bounds=[(-math.pi, math.pi), (0.42, 0.60)])
-        d_bf = ((float(res.x[0]) + math.pi) % (2.0 * math.pi)) - math.pi
-        return {"label": label, "G2_min": float(res.fun), "delta_bf_deg": math.degrees(d_bf), "s23_2_bf": float(res.x[1])}
-
-    t2k_s = [s for s in samples if s[1] == "T2K"]
-    nova_s = [s for s in samples if s[1] == "NOvA"]
-
-    res_out = {}
-    for ord_name, o_sign in (("NO", 1.0), ("IO", -1.0)):
-        ft = fit_subset(f"T2K_{ord_name}", t2k_s, o_sign)
-        fn = fit_subset(f"NOvA_{ord_name}", nova_s, o_sign)
-        fj = fit_subset(f"Joint_{ord_name}", samples, o_sign)
-        chi2_pg = max(0.0, fj["G2_min"] - (ft["G2_min"] + fn["G2_min"]))
-        res_out[ord_name] = {
-            "T2K": ft, "NOvA": fn, "Joint": fj,
-            "rate_only_chi2_PG_2dof": chi2_pg,
-            "rate_only_p_PG_2dof": float(stats.chi2.sf(chi2_pg, 2)),
-            "delta_G2_CP_conserv_at_joint_s23": min(
-                deviance(samples, o_sign, fj["s23_2_bf"], 0.0),
-                deviance(samples, o_sign, fj["s23_2_bf"], math.pi),
-            ) - fj["G2_min"],
+                    best = (g, float(s23), float(sd))
+        res = opt.minimize(
+            lambda x: deviance_sin(subset, o_sign, float(x[0]), float(x[1])),
+            [best[1], best[2]],
+            bounds=[(lo, hi), (-1.0, 1.0)],
+            method="L-BFGS-B",
+            options={"ftol": 1e-15, "gtol": 1e-12},
+        )
+        s23_bf = float(res.x[0])
+        sd_bf = float(res.x[1])
+        eq_deg = equivalent_deltas_deg(sd_bf)
+        # Verify exact twofold degeneracy in deviance
+        g_check = [deviance_sin(subset, o_sign, s23_bf, math.sin(math.radians(d))) for d in eq_deg]
+        assert max(abs(g - float(res.fun)) for g in g_check) < 1e-12
+        return {
+            "label": label,
+            "G2_min": float(res.fun),
+            "sin_delta_bf": sd_bf,
+            "delta_bf_deg_equivalent": eq_deg,
+            "s23_2_bf": s23_bf,
+            "s23_2_bounds": [lo, hi],
+            "hits_s23_boundary": bool(abs(s23_bf - lo) < 1e-5 or abs(s23_bf - hi) < 1e-5),
+            "hits_sin_delta_boundary": bool(abs(abs(sd_bf) - 1.0) < 1e-6),
         }
-    res_out["dG2_IO_minus_NO"] = res_out["IO"]["Joint"]["G2_min"] - res_out["NO"]["Joint"]["G2_min"]
-    res_out["published_t2k_nova_2025_benchmark"] = {
-        "source": "arXiv:2510.19888v2 (Nature 646, 818, 2025)",
-        "NO_delta_3sigma_pi": [-1.38, 0.30],
-        "IO_delta_3sigma_pi": [-0.92, -0.04],
-        "bayes_factor_IO_over_NO_with_reactor": 1.3,
-        "bayes_factor_IO_over_NO_no_reactor": 2.5,
-        "joint_pppval_total_NO_IO": [0.73, 0.76],
+
+    def run_box(s23_bounds: Tuple[float, float]) -> Dict:
+        lo, hi = s23_bounds
+        t2k_s = [s for s in samples if s[1] == "T2K"]
+        nova_s = [s for s in samples if s[1] == "NOvA"]
+        box_out = {}
+        for ord_name, o_sign in (("NO", 1.0), ("IO", -1.0)):
+            ft = fit_subset(f"T2K_{ord_name}", t2k_s, o_sign, s23_bounds)
+            fn = fit_subset(f"NOvA_{ord_name}", nova_s, o_sign, s23_bounds)
+            fj = fit_subset(f"Joint_{ord_name}", samples, o_sign, s23_bounds)
+            # Refit s23^2 under CP conservation (sin(delta) = 0; identical for delta = 0 and pi)
+            rcpc = opt.minimize_scalar(
+                lambda s23: deviance_sin(samples, o_sign, float(s23), 0.0),
+                bounds=(lo, hi), method="bounded", options={"xatol": 1e-12},
+            )
+            g2_cpc_0 = float(deviance_sin(samples, o_sign, float(rcpc.x), 0.0))
+            g2_cpc_pi = float(deviance_sin(samples, o_sign, float(rcpc.x), math.sin(math.pi)))
+            assert abs(g2_cpc_0 - g2_cpc_pi) < 1e-12
+            dg2_pg = max(0.0, fj["G2_min"] - (ft["G2_min"] + fn["G2_min"]))
+            dg2_cp_profiled = g2_cpc_0 - fj["G2_min"]
+            dg2_cp_fixed_s23_ref = deviance_sin(samples, o_sign, fj["s23_2_bf"], 0.0) - fj["G2_min"]
+            assert dg2_cp_profiled <= dg2_cp_fixed_s23_ref + 1e-12
+            box_out[ord_name] = {
+                "T2K": ft, "NOvA": fn, "Joint": fj,
+                "rate_only_delta_G2_PG": dg2_pg,
+                "cp_conserving_refit": {
+                    "G2_min": g2_cpc_0,
+                    "s23_2_bf": float(rcpc.x),
+                    "delta_deg_equivalent": [0.0, 180.0],
+                    "hits_s23_boundary": bool(abs(float(rcpc.x) - lo) < 1e-4 or abs(float(rcpc.x) - hi) < 1e-4),
+                },
+                "delta_G2_CP_conserv_profiled_s23": dg2_cp_profiled,
+                "delta_G2_CP_conserv_unprofiled_fixed_s23_reference": dg2_cp_fixed_s23_ref,
+            }
+        box_out["dG2_IO_minus_NO"] = box_out["IO"]["Joint"]["G2_min"] - box_out["NO"]["Joint"]["G2_min"]
+        return box_out
+
+    res_box = run_box((0.42, 0.60))
+    res_wide = run_box((0.01, 0.99))
+    return {
+        "model_description": "Approximate rate-only phenomenological appearance parameterization (NuFIT 6.0 arXiv:2410.05380 Eqs. eq:Nnu/eq:Nan) with fixed A=0.05 (T2K), A=0.10 (NOvA), C'=0.28, no energy spectrum, and no systematics/correlations.",
+        "calibration_note": "No Gaussian sigma equivalents or calibrated p-values are reported for delta_G2_CP_conserv_profiled_s23 or rate_only_delta_G2_PG because the test is not calibrated for the fitted nuisance parameter s23^2 or the parameter boundaries (sin(delta) in [-1, 1] and s23^2 box).",
+        "s23_box_0p42_to_0p60": res_box,
+        "s23_wide_0p01_to_0p99": res_wide,
+        # Preserve top-level NO/IO/dG2 keys pointing to the standard [0.42, 0.60] box with profiled CPC refit
+        "NO": res_box["NO"],
+        "IO": res_box["IO"],
+        "dG2_IO_minus_NO": res_box["dG2_IO_minus_NO"],
+        "published_t2k_nova_2025_benchmark": {
+            "source": "arXiv:2510.19888v2 (Nature 646, 818, 2025)",
+            "NO_delta_3sigma_pi": [-1.38, 0.30],
+            "IO_delta_3sigma_pi": [-0.92, -0.04],
+            "bayes_factor_IO_over_NO_with_reactor": 1.3,
+            "bayes_factor_IO_over_NO_no_reactor": 2.5,
+            "joint_pppval_total_NO_IO": [0.73, 0.76],
+        },
     }
-    return res_out
 
 
 def calibrate_hk_and_dune_models() -> Tuple[Dict, Dict]:
